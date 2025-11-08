@@ -14,17 +14,21 @@ class ProdutoStock:
     stock_minimo : int = 0
     movimentos: list[MovimentoStock] = field(default_factory=list)
 
-    def entrada_stock (self, valor: int):
+    def __post_init__(self):
+        movimento = MovimentoStock(data = datetime.now(), motivo = "entrada inicial", valor = self.stock_atual)
+        self.movimentos.append(movimento)
+
+    def receber (self, valor: int):
         self.stock_atual += valor
         movimento = MovimentoStock(data = datetime.now(), motivo = "entrada de stock", valor = valor)
         self.movimentos.append(movimento)
 
-    def saida_stock (self, valor: int):
+    def vender (self, valor: int):
         self.stock_atual -= valor
         movimento = MovimentoStock(data = datetime.now(), motivo = "saida de stock", valor = valor)
         self.movimentos.append(movimento)
 
-    def ajuste_stock (self, valor: int):
+    def ajustar (self, valor: int):
         self.stock_atual = valor
         movimento = MovimentoStock(data = datetime.now(), motivo = "ajuste de stock", valor = valor)
         self.movimentos.append(movimento)

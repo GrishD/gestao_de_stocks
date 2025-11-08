@@ -32,9 +32,9 @@ print(ibuprofeno400x60)
 
 print (paracetamol1000x20.em_alerta())
 
-paracetamol1000x20.saida_stock(10)
+paracetamol1000x20.vender(10)
 print(paracetamol1000x20.em_alerta())
-ibuprofeno400x20.entrada_stock(20)
-ibuprofeno400x20.saida_stock(40)
+ibuprofeno400x20.receber(20)
+ibuprofeno400x20.vender(40)
 print(ibuprofeno400x20.em_alerta())
 print(ibuprofeno400x20)
