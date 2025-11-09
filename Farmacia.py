@@ -13,7 +13,8 @@ class Farmacia:
          codigo=codigo,
          tamanho=tamanho,
          dose_mg=dose_mg,
-         stock_atual=stoc_inicial,
+         stock_atual=stock_inicial,
          stock_minimo=0,
      )
      self.produtos.append(produto)
+
