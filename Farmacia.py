@@ -7,7 +7,7 @@ class Farmacia:
     produtos: list[ProdutoStock] = field(default_factory=list)
 
 
-    def cria_produto(self, nome: str, codigo: int, tamanho: int, dose_mg: int, stoc_inicial: int):
+    def cria_produto(self, nome: str, codigo: int, tamanho: int, dose_mg: int, stock_inicial: int):
      produto = ProdutoStock(
          nome=nome,
          codigo=codigo,
