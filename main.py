@@ -1,4 +1,15 @@
+from Farmacia import Farmacia
 from ProdutoStock import ProdutoStock
+
+farmacia_dramce =Farmacia(nome= "Farmácia Dramce")
+farmacia_dramce.cria_produto(
+    codigo= 1234567,
+    nome= "paracetamol",
+    tamanho = 20,
+    dose_mg = 1000,
+    stock_inicial = 50
+)
+
 
 paracetamol1000x20 = ProdutoStock(
     codigo=1234567,

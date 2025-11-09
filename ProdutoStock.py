@@ -1,8 +1,6 @@
 from dataclasses import dataclass, field
 from datetime import datetime
-
 from movimento import MovimentoStock
-
 
 @dataclass
 class ProdutoStock:
