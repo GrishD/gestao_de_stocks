@@ -7,4 +7,3 @@ class MovimentoStock:
     data: datetime
     motivo: str
     valor: int
-
