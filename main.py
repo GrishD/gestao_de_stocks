@@ -35,3 +35,4 @@ farmacia_dramce.rececionar_stock(codigo= 2345678,quantidade= 30)
 farmacia_dramce.ajustar_stock(codigo = 3456789, quantidade= 30)
 
 #print(farmacia_dramce.obter_produto(2345678))
+print(farmacia_dramce.obter_alertas())

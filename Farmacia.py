@@ -39,3 +39,10 @@ class Farmacia:
         p = self.obter_produto(codigo)
         if p:
             p.ajustar(quantidade)
+
+    def obter_alertas(self):
+        alertas = []
+        for p in self.produtos:
+            if p.em_alerta():
+                alertas.append(p)
+        return alertas
