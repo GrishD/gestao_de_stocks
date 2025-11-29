@@ -20,6 +20,7 @@ def test_variante_stock():
     assert variante.em_alerta() is True  # no inicio está em alerta porque assume stock minimo = 0
     assert len(variante.movimentos) == 1
     assert variante.movimentos[0].valor == 0
+    assert variante.movimentos[0].descricao() == "Movimento inicial"
     # diferença entre o tempo de criação do movimento e o teste seja desconsiderada
     diferenca_datas = datetime.now() - variante.movimentos[0].data
     assert diferenca_datas.total_seconds() < 1
@@ -51,6 +52,9 @@ def test_ajuste():
 
     assert variante.stock_atual == 20
     assert variante.em_alerta() is False
+    assert len(variante.movimentos) == 2
+    assert variante.movimentos[1].valor == 20
+    assert variante.movimentos[1].descricao() == "Ajuste: roubo"
 
 
 def test_venda():
@@ -65,6 +69,9 @@ def test_venda():
     variante.vender(2)
 
     assert variante.stock_atual == 38
+    assert len(variante.movimentos) == 2
+    assert variante.movimentos[1].valor == 2
+    assert variante.movimentos[1].descricao() == "Venda"
 
 
 def test_venda_com_alerta():
@@ -97,6 +104,9 @@ def test_entrada():
 
     assert variante.stock_atual == 50
     assert variante.em_alerta() is False
+    assert len(variante.movimentos) == 2
+    assert variante.movimentos[1].valor == 10
+    assert variante.movimentos[1].descricao() == "Entrada"
 
 
 test_variante_stock()
