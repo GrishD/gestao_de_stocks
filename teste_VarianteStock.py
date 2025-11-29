@@ -1,0 +1,107 @@
+from datetime import datetime
+
+from VarianteStock import VarianteStock, Medicamento
+
+
+def test_variante_stock():
+    variante = VarianteStock(
+        codigo=1234567,
+        dose_mg=1000,
+        medicamento=Medicamento("paracetamol", "analgésicos e antipiréticos"),
+        tamanho=20,
+    )
+
+    assert variante.codigo == 1234567
+    assert variante.dose_mg == 1000
+    assert variante.medicamento == Medicamento("paracetamol", "analgésicos e antipiréticos")
+    assert variante.tamanho == 20
+    assert variante.stock_minimo == 0
+    assert variante.stock_atual == 0
+    assert variante.em_alerta() is True  # no inicio está em alerta porque assume stock minimo = 0
+    assert len(variante.movimentos) == 1
+    assert variante.movimentos[0].valor == 0
+    # diferença entre o tempo de criação do movimento e o teste seja desconsiderada
+    diferenca_datas = datetime.now() - variante.movimentos[0].data
+    assert diferenca_datas.total_seconds() < 1
+
+
+def test_sem_alerta():
+    variante = VarianteStock(
+        codigo=1234567,
+        dose_mg=1000,
+        medicamento=Medicamento("paracetamol", "analgésicos e antipiréticos"),
+        tamanho=20,
+        stock_atual=40
+    )
+
+    assert variante.stock_minimo == 0
+    assert variante.em_alerta() is False
+
+
+def test_ajuste():
+    variante = VarianteStock(
+        codigo=1234567,
+        dose_mg=1000,
+        medicamento=Medicamento("paracetamol", "analgésicos e antipiréticos"),
+        tamanho=20,
+        stock_atual=40
+    )
+
+    variante.ajustar(20, "roubo")
+
+    assert variante.stock_atual == 20
+    assert variante.em_alerta() is False
+
+
+def test_venda():
+    variante = VarianteStock(
+        codigo=1234567,
+        dose_mg=1000,
+        medicamento=Medicamento("paracetamol", "analgésicos e antipiréticos"),
+        tamanho=20,
+        stock_atual=40
+    )
+
+    variante.vender(2)
+
+    assert variante.stock_atual == 38
+
+
+def test_venda_com_alerta():
+    variante = VarianteStock(
+        codigo=1234567,
+        dose_mg=1000,
+        medicamento=Medicamento("paracetamol", "analgésicos e antipiréticos"),
+        tamanho=20,
+        stock_atual=40,
+        stock_minimo=35,
+    )
+
+    variante.vender(10)
+
+    assert variante.stock_atual == 30
+    assert variante.em_alerta() is True
+
+
+def test_entrada():
+    variante = VarianteStock(
+        codigo=1234567,
+        dose_mg=1000,
+        medicamento=Medicamento("paracetamol", "analgésicos e antipiréticos"),
+        tamanho=20,
+        stock_atual=40,
+        stock_minimo=35,
+    )
+
+    variante.receber(10)
+
+    assert variante.stock_atual == 50
+    assert variante.em_alerta() is False
+
+
+test_variante_stock()
+test_sem_alerta()
+test_ajuste()
+test_venda()
+test_venda_com_alerta()
+test_entrada()
