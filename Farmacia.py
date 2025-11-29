@@ -24,7 +24,7 @@ class Farmacia:
             tamanho=tamanho,
             dose_mg=dose_mg,
             stock_atual=stock_inicial,
-            stock_minimo=stock_minimo
+            stock_minimo=stock_minimo,
         )
         self.variantes.append(variante)
 
