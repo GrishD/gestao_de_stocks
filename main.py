@@ -1,13 +1,13 @@
 from Farmacia import Farmacia
 
-farmacia_dramce =Farmacia(nome= "Farmácia Dramce")
+farmacia_dramce = Farmacia(nome="Farmácia Dramce")
 farmacia_dramce.cria_produto(
-    codigo= 1234567,
-    nome= "Paracetamol",
-    tamanho = 20,
-    dose_mg = 1000,
-    stock_inicial= 50,
-    stock_minimo = 45
+    codigo=1234567,
+    nome="Paracetamol",
+    tamanho=20,
+    dose_mg=1000,
+    stock_inicial=50,
+    stock_minimo=45
 )
 
 farmacia_dramce.cria_produto(
@@ -28,11 +28,11 @@ farmacia_dramce.cria_produto(
     stock_minimo=60
 )
 
-farmacia_dramce.vender_stock(codigo= 1234567,quantidade = 3)
+farmacia_dramce.vende_stock(codigo=1234567, quantidade=3)
 
-farmacia_dramce.rececionar_stock(codigo= 2345678,quantidade= 30)
+farmacia_dramce.receciona_stock(codigo=2345678, quantidade=30)
 
-farmacia_dramce.ajustar_stock(codigo = 3456789, quantidade= 30)
+farmacia_dramce.ajusta_stock(codigo=3456789, quantidade=30, motivo="roubo")
 
-#print(farmacia_dramce.obter_produto(2345678))
-print(farmacia_dramce.obter_alertas())
+# print(farmacia_dramce.obter_produto(2345678))
+print(farmacia_dramce.obtem_alertas())

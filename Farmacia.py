@@ -1,14 +1,16 @@
 from dataclasses import dataclass, field
-from ProdutoStock import ProdutoStock
+
+from VarianteStock import VarianteStock
 
 
 @dataclass
 class Farmacia:
     nome: str
-    produtos: list[ProdutoStock] = field(default_factory=list)
+    produtos: list[VarianteStock] = field(default_factory=list)
 
     def cria_produto(self, nome: str, codigo: int, tamanho: int, dose_mg: int, stock_inicial: int, stock_minimo: int):
-        produto = ProdutoStock(
+        # TODO: verificar se código já existe
+        produto = VarianteStock(
             nome=nome,
             codigo=codigo,
             tamanho=tamanho,
@@ -18,29 +20,27 @@ class Farmacia:
         )
         self.produtos.append(produto)
 
-    # TODO: verificar se código já existe
-
-    def obter_produto(self, codigo: int):
+    def obtem_produto(self, codigo: int):
         for p in self.produtos:
             if p.codigo == codigo:
                 return p
 
-    def vender_stock(self, codigo: int, quantidade: int):
-        p = self.obter_produto(codigo)
+    def vende_stock(self, codigo: int, quantidade: int):
+        p = self.obtem_produto(codigo)
         if p:
             p.vender(quantidade)
 
-    def rececionar_stock(self, codigo: int, quantidade: int):
-        p = self.obter_produto(codigo)
+    def receciona_stock(self, codigo: int, quantidade: int):
+        p = self.obtem_produto(codigo)
         if p:
             p.receber(quantidade)
 
-    def ajustar_stock(self, codigo: int, quantidade: int):
-        p = self.obter_produto(codigo)
+    def ajusta_stock(self, codigo: int, quantidade: int, motivo: str):
+        p = self.obtem_produto(codigo)
         if p:
-            p.ajustar(quantidade)
+            p.ajustar(quantidade, motivo)
 
-    def obter_alertas(self):
+    def obtem_alertas(self):
         alertas = []
         for p in self.produtos:
             if p.em_alerta():
