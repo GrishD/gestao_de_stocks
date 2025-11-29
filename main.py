@@ -1,7 +1,7 @@
 from Farmacia import Farmacia
 
 farmacia_dramce = Farmacia(nome="Farmácia Dramce")
-farmacia_dramce.cria_produto(
+farmacia_dramce.cria_variante(
     codigo=1234567,
     nome="Paracetamol",
     tamanho=20,
@@ -10,7 +10,7 @@ farmacia_dramce.cria_produto(
     stock_minimo=45
 )
 
-farmacia_dramce.cria_produto(
+farmacia_dramce.cria_variante(
     codigo=2345678,
     nome="Ibuprofeno",
     tamanho=20,
@@ -19,7 +19,7 @@ farmacia_dramce.cria_produto(
     stock_minimo=60
 )
 
-farmacia_dramce.cria_produto(
+farmacia_dramce.cria_variante(
     codigo=3456789,
     nome="Ibuprofeno",
     tamanho=60,

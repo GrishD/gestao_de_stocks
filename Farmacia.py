@@ -8,7 +8,7 @@ class Farmacia:
     nome: str
     produtos: list[VarianteStock] = field(default_factory=list)
 
-    def cria_produto(self, nome: str, codigo: int, tamanho: int, dose_mg: int, stock_inicial: int, stock_minimo: int):
+    def cria_variante(self, nome: str, codigo: int, tamanho: int, dose_mg: int, stock_inicial: int, stock_minimo: int):
         # TODO: verificar se código já existe
         produto = VarianteStock(
             nome=nome,
@@ -20,23 +20,23 @@ class Farmacia:
         )
         self.produtos.append(produto)
 
-    def obtem_produto(self, codigo: int):
+    def obtem_variante(self, codigo: int):
         for p in self.produtos:
             if p.codigo == codigo:
                 return p
 
     def vende_stock(self, codigo: int, quantidade: int):
-        p = self.obtem_produto(codigo)
+        p = self.obtem_variante(codigo)
         if p:
             p.vender(quantidade)
 
     def receciona_stock(self, codigo: int, quantidade: int):
-        p = self.obtem_produto(codigo)
+        p = self.obtem_variante(codigo)
         if p:
             p.receber(quantidade)
 
     def ajusta_stock(self, codigo: int, quantidade: int, motivo: str):
-        p = self.obtem_produto(codigo)
+        p = self.obtem_variante(codigo)
         if p:
             p.ajustar(quantidade, motivo)
 
