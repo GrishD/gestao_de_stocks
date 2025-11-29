@@ -1,18 +1,20 @@
 from Farmacia import Farmacia
+from VarianteStock import Medicamento
 
 farmacia_dramce = Farmacia(nome="Farmácia Dramce")
 farmacia_dramce.cria_variante(
     codigo=1234567,
-    nome="Paracetamol",
+    medicamento=Medicamento("Paracetamol", "Analgésicos e Antipiréticos"),
     tamanho=20,
     dose_mg=1000,
     stock_inicial=50,
     stock_minimo=45
 )
 
+ibuprofeno = Medicamento("Ibuprofeno", "Anti-inflamatórios não esteróides")
 farmacia_dramce.cria_variante(
     codigo=2345678,
-    nome="Ibuprofeno",
+    medicamento=ibuprofeno,
     tamanho=20,
     dose_mg=400,
     stock_inicial=70,
@@ -21,7 +23,7 @@ farmacia_dramce.cria_variante(
 
 farmacia_dramce.cria_variante(
     codigo=3456789,
-    nome="Ibuprofeno",
+    medicamento=ibuprofeno,
     tamanho=60,
     dose_mg=400,
     stock_inicial=80,
@@ -34,5 +36,4 @@ farmacia_dramce.receciona_stock(codigo=2345678, quantidade=30)
 
 farmacia_dramce.ajusta_stock(codigo=3456789, quantidade=30, motivo="roubo")
 
-# print(farmacia_dramce.obter_produto(2345678))
 print(farmacia_dramce.obtem_alertas())

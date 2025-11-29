@@ -1,14 +1,21 @@
 from dataclasses import dataclass, field
 from datetime import datetime
+
 from Movimento import Movimento, Ajuste, Saida, Entrada
+
+
+@dataclass
+class Medicamento:
+    nome: str
+    classe: str
 
 
 @dataclass
 class VarianteStock:
     codigo: int
-    nome: str
     dose_mg: int
     tamanho: int
+    medicamento: Medicamento
     stock_atual: int = 0
     stock_minimo: int = 0
     movimentos: list[Movimento] = field(default_factory=list)
@@ -29,7 +36,7 @@ class VarianteStock:
 
     def ajustar(self, valor: int, motivo: str):
         self.stock_atual = valor
-        movimento = Ajuste(data=datetime.now(), valor=valor, motivo = motivo)
+        movimento = Ajuste(data=datetime.now(), valor=valor, motivo=motivo)
         self.movimentos.append(movimento)
 
     def em_alerta(self):
