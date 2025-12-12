@@ -1,12 +1,23 @@
+import abc
 from dataclasses import dataclass
 from datetime import datetime
 
 
 @dataclass
-class Movimento:
+class Movimento(abc.ABC):
     data: datetime
     valor: int
 
+    @abc.abstractmethod
+    def descricao(self):
+        pass
+
+
+@dataclass
+class MovimentoInicial:
+    data: datetime
+    valor: int
+    
     def descricao(self):
         return "Movimento inicial"
 

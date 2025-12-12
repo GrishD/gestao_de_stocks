@@ -1,7 +1,7 @@
 from dataclasses import dataclass, field
 from datetime import datetime
 
-from Movimento import Movimento, Ajuste, Saida, Entrada
+from Movimento import Movimento, Ajuste, Saida, Entrada, MovimentoInicial
 
 
 @dataclass
@@ -21,7 +21,7 @@ class VarianteStock:
     movimentos: list[Movimento] = field(default_factory=list)
 
     def __post_init__(self):
-        movimento = Movimento(data=datetime.now(), valor=self.stock_atual)
+        movimento = MovimentoInicial(data=datetime.now(), valor=self.stock_atual)
         self.movimentos.append(movimento)
 
     def receber(self, valor: int):

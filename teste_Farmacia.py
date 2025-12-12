@@ -1,5 +1,5 @@
 from Farmacia import Farmacia
-from Movimento import Movimento, Saida, Ajuste
+from Movimento import Saida, Ajuste
 from VarianteStock import Medicamento
 
 
@@ -28,7 +28,7 @@ check(paracetamol1000.medicamento.nome, "Paracetamol")
 check(paracetamol1000.stock_atual, 50)
 check(paracetamol1000.em_alerta(), False, "paracetamol nao devia estar em alerta")
 check(len(paracetamol1000.movimentos), 1)
-assert isinstance(paracetamol1000.movimentos[0], Movimento)
+check(paracetamol1000.movimentos[0].descricao(), "Movimento inicial")
 
 ibuprofeno = Medicamento("Ibuprofeno", "Anti-inflamatórios não esteróides")
 farmacia_dramce.cria_variante(
