@@ -1,4 +1,5 @@
 import abc
+from abc import ABC
 from dataclasses import dataclass
 from datetime import datetime
 
@@ -17,7 +18,7 @@ class Movimento(abc.ABC):
 class MovimentoInicial:
     data: datetime
     valor: int
-    
+
     def descricao(self):
         return "Movimento inicial"
 
@@ -29,9 +30,20 @@ class Entrada(Movimento):
 
 
 @dataclass
-class Saida(Movimento):
+class Saida(Movimento, ABC):
+    pass
+
+
+@dataclass
+class Venda(Movimento):
     def descricao(self):
         return "Venda"
+
+
+@dataclass
+class DevFornecedor(Movimento):
+    def descricao(self):
+        return "Dev. Fornecedor"
 
 
 @dataclass

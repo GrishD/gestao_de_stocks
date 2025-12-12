@@ -1,7 +1,7 @@
 from dataclasses import dataclass, field
 from datetime import datetime
 
-from Movimento import Movimento, Ajuste, Saida, Entrada, MovimentoInicial
+from Movimento import Movimento, Ajuste, Entrada, MovimentoInicial, Venda
 
 
 @dataclass
@@ -31,7 +31,7 @@ class VarianteStock:
 
     def vender(self, valor: int):
         self.stock_atual -= valor
-        movimento = Saida(data=datetime.now(), valor=valor)
+        movimento = Venda(data=datetime.now(), valor=valor)
         self.movimentos.append(movimento)
 
     def ajustar(self, valor: int, motivo: str):

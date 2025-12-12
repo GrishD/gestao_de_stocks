@@ -1,5 +1,5 @@
 from Farmacia import Farmacia
-from Movimento import Saida, Ajuste
+from Movimento import Ajuste, Venda
 from VarianteStock import Medicamento
 
 
@@ -62,7 +62,7 @@ check(ibuprofeno400x60.em_alerta(), False, "ibuprofeno400x60 nao devia estar em 
 
 farmacia_dramce.vende_stock(codigo=1234567, quantidade=3)
 check(paracetamol1000.stock_atual, 47)
-assert isinstance(paracetamol1000.movimentos[1], Saida)
+assert isinstance(paracetamol1000.movimentos[1], Venda)
 
 farmacia_dramce.receciona_stock(codigo=2345678, quantidade=30)
 check(ibuprofeno400x20.stock_atual, 100)
