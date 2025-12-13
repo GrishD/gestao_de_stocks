@@ -1,7 +1,7 @@
 import abc
 from dataclasses import dataclass, field
 
-from medicamento import VarianteStock, Medicamento
+from medicamento import VarianteStock, Medicamento, Cliente, Fornecedor
 
 
 @dataclass
@@ -34,12 +34,12 @@ class Farmacia(abc.ABC):
             if variante.codigo == codigo:
                 return variante
 
-    def vende_stock(self, codigo: int, quantidade: int, cliente: str):
+    def vende_stock(self, codigo: int, quantidade: int, cliente: Cliente):
         v = self.obtem_variante(codigo)
         if v:
             v.vender(quantidade, cliente)
 
-    def receciona_stock(self, codigo: int, quantidade: int, fornecedor: str):
+    def receciona_stock(self, codigo: int, quantidade: int, fornecedor: Fornecedor):
         v = self.obtem_variante(codigo)
         if v:
             v.receber(quantidade, fornecedor)
@@ -49,12 +49,12 @@ class Farmacia(abc.ABC):
         if v:
             v.ajustar(quantidade, motivo)
 
-    def devolve_stock_fornecedor(self, codigo: int, quantidade: int, fornecedor: str):
+    def devolve_stock_fornecedor(self, codigo: int, quantidade: int, fornecedor: Fornecedor):
         v = self.obtem_variante(codigo)
         if v:
             v.devolver_fornecedor(quantidade, fornecedor)
 
-    def devolve_venda_cliente(self, codigo: int, quantidade: int, cliente: str):
+    def devolve_venda_cliente(self, codigo: int, quantidade: int, cliente: Cliente):
         v = self.obtem_variante(codigo)
         if v:
             v.devolver_por_cliente(quantidade, cliente)
@@ -71,4 +71,3 @@ class Farmacia(abc.ABC):
 # TODO: Obter info fornecedor (produto)
 # TODO: procurar fornecedor por nome
 # TODO: procurar variantes stock
-#
