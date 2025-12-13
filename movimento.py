@@ -17,19 +17,16 @@ class Movimento(abc.ABC):
         pass
 
 
-# deveria herdar de Entrada mas para utilizar o conceito de duck typing resolvi colocar assim
-@dataclass
-class MovimentoInicial:
-    data: datetime
-    valor: int
-
-    def descricao(self):
-        return "Movimento inicial"
-
-
 @dataclass
 class Entrada(Movimento, ABC):
     pass
+
+
+@dataclass
+class MovimentoInicial(Entrada):
+
+    def descricao(self):
+        return "Movimento inicial"
 
 
 @dataclass

@@ -1,11 +1,10 @@
-import abc
 from dataclasses import dataclass, field
 
 from medicamento import VarianteStock, Medicamento, Cliente, Fornecedor
 
 
 @dataclass
-class Farmacia(abc.ABC):
+class Farmacia:
     nome: str
     variantes: list[VarianteStock] = field(default_factory=list)
 
