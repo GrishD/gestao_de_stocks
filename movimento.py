@@ -3,6 +3,7 @@ from abc import ABC
 from dataclasses import dataclass
 from datetime import datetime
 
+from cliente import Cliente
 from fornecedor import Fornecedor
 
 
@@ -16,6 +17,7 @@ class Movimento(abc.ABC):
         pass
 
 
+# deveria herdar de Entrada mas para utilizar o conceito de duck typing resolvi colocar assim
 @dataclass
 class MovimentoInicial:
     data: datetime
@@ -26,10 +28,22 @@ class MovimentoInicial:
 
 
 @dataclass
-class Entrada(Movimento):
+class Entrada(Movimento, ABC):
+    pass
+
+
+@dataclass
+class Compra(Entrada):
+    def descricao(self):
+        return "Compra Fornecedor"
+
+
+@dataclass
+class DevolucaoCliente(Entrada):
+    cliente: Cliente
 
     def descricao(self):
-        return "Entrada"
+        return "Devolucao Cliente"
 
 
 @dataclass
@@ -38,17 +52,17 @@ class Saida(Movimento, ABC):
 
 
 @dataclass
-class Venda(Movimento):
+class Venda(Saida):
     def descricao(self):
         return "Venda"
 
 
 @dataclass
-class DevFornecedor(Movimento):
+class DevFornecedor(Saida):
     fornecedor: Fornecedor
 
     def descricao(self):
-        return "Dev. Fornecedor"
+        return "Devolução Fornecedor"
 
 
 @dataclass

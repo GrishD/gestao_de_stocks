@@ -1,7 +1,7 @@
 from datetime import datetime
 
-from VarianteStock import VarianteStock, Medicamento
 from fornecedor import Fornecedor
+from medicamento import VarianteStock, Medicamento
 
 
 def test_variante_stock():
@@ -107,7 +107,7 @@ def test_venda_com_alerta():
     assert variante.em_alerta() is True
 
 
-def test_entrada():
+def test_compra():
     variante = VarianteStock(
         codigo=1234567,
         dose_mg=1000,
@@ -123,7 +123,26 @@ def test_entrada():
     assert variante.em_alerta() is False
     assert len(variante.movimentos) == 2
     assert variante.movimentos[1].valor == 10
-    assert variante.movimentos[1].descricao() == "Entrada"
+    assert variante.movimentos[1].descricao() == "Compra Fornecedor"
+
+
+def test_entrada_dev_cliente():
+    variante = VarianteStock(
+        codigo=1234567,
+        dose_mg=1000,
+        medicamento=Medicamento("paracetamol", "analgésicos e antipiréticos"),
+        tamanho=20,
+        stock_atual=40,
+        stock_minimo=35,
+    )
+
+    variante.devolver_por_cliente(10)
+
+    assert variante.stock_atual == 50
+    assert variante.em_alerta() is False
+    assert len(variante.movimentos) == 2
+    assert variante.movimentos[1].valor == 10
+    assert variante.movimentos[1].descricao() == "Compra Fornecedor"
 
 
 test_variante_stock()
@@ -132,4 +151,5 @@ test_ajuste()
 test_venda()
 test_dev_fornecedor()
 test_venda_com_alerta()
-test_entrada()
+test_compra()
+test_entrada_dev_cliente()

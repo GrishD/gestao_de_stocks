@@ -1,6 +1,6 @@
-from Farmacia import Farmacia
-from Movimento import Ajuste, Venda
-from VarianteStock import Medicamento
+from farmacia import Farmacia
+from medicamento import Medicamento
+from movimento import Ajuste, Venda
 
 
 def check(valor_atual, esperado, msg=""):

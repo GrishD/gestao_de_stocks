@@ -1,7 +1,7 @@
 import abc
 from dataclasses import dataclass, field
 
-from VarianteStock import VarianteStock, Medicamento
+from medicamento import VarianteStock, Medicamento
 
 
 @dataclass
@@ -55,3 +55,10 @@ class Farmacia(abc.ABC):
             if v.em_alerta():
                 alertas.append(v)
         return alertas
+
+# TODO: Obter info cliente (produto)
+# TODO: procurar cliente por nome
+# TODO: Obter info fornecedor (produto)
+# TODO: procurar fornecedor por nome
+# TODO: procurar variantes stock
+#
