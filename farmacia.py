@@ -49,6 +49,16 @@ class Farmacia(abc.ABC):
         if v:
             v.ajustar(quantidade, motivo)
 
+    def devolve_stock_fornecedor(self, codigo: int, quantidade: int, fornecedor: str):
+        v = self.obtem_variante(codigo)
+        if v:
+            v.devolver_fornecedor(quantidade, fornecedor)
+
+    def devolve_venda_cliente(self, codigo: int, quantidade: int, cliente: str):
+        v = self.obtem_variante(codigo)
+        if v:
+            v.devolver_por_cliente(quantidade, cliente)
+
     def obtem_alertas(self):
         alertas = []
         for v in self.variantes:

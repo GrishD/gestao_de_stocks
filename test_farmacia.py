@@ -64,15 +64,25 @@ farmacia_dramce.vende_stock(codigo=1234567, quantidade=3, cliente="João Pedro S
 check(paracetamol1000.stock_atual, 47)
 check(paracetamol1000.movimentos[1].cliente, "João Pedro Silva")
 assert isinstance(paracetamol1000.movimentos[1], Venda)
+
 farmacia_dramce.receciona_stock(codigo=2345678, quantidade=30, fornecedor="Plural")
 check(ibuprofeno400x20.stock_atual, 100)
 check(ibuprofeno400x20.movimentos[1].fornecedor, "Plural")
+
 farmacia_dramce.ajusta_stock(codigo=3456789, quantidade=30, motivo="roubo")
 check(ibuprofeno400x60.stock_atual, 30)
 check(ibuprofeno400x60.em_alerta(), True)
 check(len(ibuprofeno400x60.movimentos), 2)
 assert isinstance(ibuprofeno400x60.movimentos[1], Ajuste)
 check(ibuprofeno400x60.movimentos[1].motivo, "roubo")
+
+farmacia_dramce.devolve_stock_fornecedor(codigo=2345678, quantidade=3, fornecedor="Alliance Healthcare")
+check(ibuprofeno400x20.stock_atual, 97)
+check(ibuprofeno400x20.movimentos[2].fornecedor, "Alliance Healthcare")
+
+farmacia_dramce.devolve_venda_cliente(codigo=2345678, quantidade=1, cliente="Maria Alice Ferreira")
+check(ibuprofeno400x20.stock_atual, 98)
+check(ibuprofeno400x20.movimentos[3].cliente, "Maria Alice Ferreira")
 
 check(len(farmacia_dramce.obtem_alertas()), 1)
 check(farmacia_dramce.obtem_alertas()[0].codigo, 3456789)
