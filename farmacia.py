@@ -1,12 +1,19 @@
 from dataclasses import dataclass, field
 from datetime import datetime
+from typing import Callable
 
-from medicamento import VarianteStock, Medicamento, Cliente, Fornecedor
+from cliente import Cliente
+from fornecedor import Fornecedor
+from medicamento import VarianteStock, Medicamento
+from movimento import Compra, Venda, Ajuste, DevFornecedor, DevCliente
 
 
 @dataclass
 class Farmacia:
     nome: str
+    # utilização de duck typing pois esperamos que algo nos dê uma data sem saber como
+    # isto permite facilidade de testar este código e não depender diretamente da data do sistema
+    obtem_tempo_atual: Callable[[], datetime]
     variantes: list[VarianteStock] = field(default_factory=list)
 
     def cria_variante(
@@ -26,8 +33,9 @@ class Farmacia:
             dose_mg=dose_mg,
             stock_atual=stock_inicial,
             stock_minimo=stock_minimo,
-            obtem_tempo_atual=datetime.now
         )
+        # seria interessante saber o fornecedor inicial...
+        variante.ajustar(Ajuste(data=self.obtem_tempo_atual(), valor=stock_inicial, motivo="Entrada inicial"))
         self.variantes.append(variante)
 
     def obtem_variante(self, codigo: int):
@@ -38,27 +46,27 @@ class Farmacia:
     def vende_stock(self, codigo: int, quantidade: int, cliente: Cliente):
         v = self.obtem_variante(codigo)
         if v:
-            v.vender(quantidade, cliente)
+            v.dar_saida(Venda(data=self.obtem_tempo_atual(), valor=quantidade, cliente=cliente))
 
     def receciona_stock(self, codigo: int, quantidade: int, fornecedor: Fornecedor):
         v = self.obtem_variante(codigo)
         if v:
-            v.receber(quantidade, fornecedor)
+            v.dar_entrada(Compra(data=self.obtem_tempo_atual(), valor=quantidade, fornecedor=fornecedor))
 
     def ajusta_stock(self, codigo: int, quantidade: int, motivo: str):
         v = self.obtem_variante(codigo)
         if v:
-            v.ajustar(quantidade, motivo)
+            v.ajustar(Ajuste(data=self.obtem_tempo_atual(), valor=quantidade, motivo=motivo))
 
     def devolve_stock_fornecedor(self, codigo: int, quantidade: int, fornecedor: Fornecedor):
         v = self.obtem_variante(codigo)
         if v:
-            v.devolver_fornecedor(quantidade, fornecedor)
+            v.dar_saida(DevFornecedor(data=self.obtem_tempo_atual(), valor=quantidade, fornecedor=fornecedor))
 
     def devolve_venda_cliente(self, codigo: int, quantidade: int, cliente: Cliente):
         v = self.obtem_variante(codigo)
         if v:
-            v.devolver_por_cliente(quantidade, cliente)
+            v.dar_entrada(DevCliente(data=self.obtem_tempo_atual(), valor=quantidade, cliente=cliente))
 
     def obtem_alertas(self):
         alertas = []

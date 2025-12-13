@@ -1,3 +1,5 @@
+from datetime import datetime
+
 from farmacia import Farmacia
 from medicamento import Medicamento
 from movimento import Ajuste, Venda
@@ -8,7 +10,7 @@ def check(valor_atual, esperado, msg=""):
         raise AssertionError(f"❌\n\tesperado: {esperado}\n\tobtido:   {valor_atual}\n\t{msg}")
 
 
-farmacia_dramce = Farmacia(nome="Farmácia Dramce")
+farmacia_dramce = Farmacia(nome="Farmácia Dramce", obtem_tempo_atual=lambda: datetime(2024, 1, 1, 10, 0, 0))
 assert farmacia_dramce.obtem_variante(999) is None
 check(len(farmacia_dramce.variantes), 0)
 
@@ -28,7 +30,8 @@ check(paracetamol1000.medicamento.nome, "Paracetamol")
 check(paracetamol1000.stock_atual, 50)
 check(paracetamol1000.em_alerta(), False, "paracetamol nao devia estar em alerta")
 check(len(paracetamol1000.movimentos), 1)
-check(paracetamol1000.movimentos[0].descricao(), "Movimento inicial")
+check(paracetamol1000.movimentos[0].descricao(), "Ajuste: Entrada inicial")
+check(paracetamol1000.movimentos[0].data, datetime(2024, 1, 1, 10, 0, 0))
 
 ibuprofeno = Medicamento("Ibuprofeno", "Anti-inflamatórios não esteróides")
 farmacia_dramce.cria_variante(
