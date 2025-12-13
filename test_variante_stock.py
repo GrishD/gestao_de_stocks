@@ -1,5 +1,6 @@
 from datetime import datetime
 
+from cliente import Cliente
 from fornecedor import Fornecedor
 from medicamento import VarianteStock, Medicamento
 
@@ -67,12 +68,13 @@ def test_venda():
         stock_atual=40
     )
 
-    variante.vender(2)
+    variante.vender(2, cliente=Cliente("José Pedro Pinto", 1))
 
     assert variante.stock_atual == 38
     assert len(variante.movimentos) == 2
     assert variante.movimentos[1].valor == 2
     assert variante.movimentos[1].descricao() == "Venda"
+    assert variante.movimentos[1].cliente.nome == "José Pedro Pinto"
 
 
 def test_dev_fornecedor():
@@ -85,10 +87,11 @@ def test_dev_fornecedor():
         stock_minimo=40,
     )
 
-    variante.dev_fornecedor(2, fornecedor=Fornecedor("plural", 345))
+    variante.devolver_fornecedor(2, fornecedor=Fornecedor("plural", 345))
 
     assert variante.stock_atual == 38
     assert variante.em_alerta() is True
+    assert variante.movimentos[1].fornecedor.nome == "plural"
 
 
 def test_venda_com_alerta():
@@ -101,10 +104,11 @@ def test_venda_com_alerta():
         stock_minimo=35,
     )
 
-    variante.vender(10)
+    variante.vender(10, cliente=Cliente("Pedro Luís Sousa", 2))
 
     assert variante.stock_atual == 30
     assert variante.em_alerta() is True
+    assert variante.movimentos[1].cliente.nome == "Pedro Luís Sousa"
 
 
 def test_compra():
@@ -117,7 +121,7 @@ def test_compra():
         stock_minimo=35,
     )
 
-    variante.receber(10)
+    variante.receber(10, fornecedor=Fornecedor("plural", 345))
 
     assert variante.stock_atual == 50
     assert variante.em_alerta() is False
@@ -136,13 +140,14 @@ def test_entrada_dev_cliente():
         stock_minimo=35,
     )
 
-    variante.devolver_por_cliente(10)
+    variante.devolver_por_cliente(10, cliente=Cliente("Paulo Santos", 3))
 
     assert variante.stock_atual == 50
     assert variante.em_alerta() is False
     assert len(variante.movimentos) == 2
     assert variante.movimentos[1].valor == 10
-    assert variante.movimentos[1].descricao() == "Compra Fornecedor"
+    assert variante.movimentos[1].descricao() == "Devolução cliente"
+    assert variante.movimentos[1].cliente.nome == "Paulo Santos"
 
 
 test_variante_stock()

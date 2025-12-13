@@ -1,8 +1,9 @@
 from dataclasses import dataclass, field
 from datetime import datetime
 
+from cliente import Cliente
 from fornecedor import Fornecedor
-from movimento import Movimento, Ajuste, MovimentoInicial, Venda, DevFornecedor, Compra
+from movimento import Movimento, Ajuste, MovimentoInicial, Venda, DevFornecedor, Compra, DevCliente
 
 
 @dataclass
@@ -25,25 +26,24 @@ class VarianteStock:
         movimento = MovimentoInicial(data=datetime.now(), valor=self.stock_atual)
         self.movimentos.append(movimento)
 
-    def receber(self, valor: int):
+    def receber(self, valor: int, fornecedor: Fornecedor):
         self.stock_atual += valor
-        movimento = Compra(data=datetime.now(), valor=valor)
+        movimento = Compra(data=datetime.now(), valor=valor, fornecedor=fornecedor)
         self.movimentos.append(movimento)
 
-    def devolver_por_cliente(self, valor: int):
+    def devolver_por_cliente(self, valor: int, cliente: Cliente):
         self.stock_atual += valor
-        movimento = Compra(data=datetime.now(), valor=valor)
+        movimento = DevCliente(data=datetime.now(), valor=valor, cliente=cliente)
         self.movimentos.append(movimento)
 
-    def vender(self, valor: int):
+    def vender(self, valor: int, cliente: Cliente):
         self.stock_atual -= valor
-        movimento = Venda(data=datetime.now(), valor=valor)
+        movimento = Venda(data=datetime.now(), valor=valor, cliente=cliente)
         self.movimentos.append(movimento)
 
-    def dev_fornecedor(self, valor: int, fornecedor: Fornecedor):
+    def devolver_fornecedor(self, valor: int, fornecedor: Fornecedor):
         self.stock_atual -= valor
         movimento = DevFornecedor(data=datetime.now(), valor=valor, fornecedor=fornecedor)
-        self.movimentos.append(movimento)
         self.movimentos.append(movimento)
 
     def ajustar(self, valor: int, motivo: str):

@@ -34,16 +34,18 @@ class Entrada(Movimento, ABC):
 
 @dataclass
 class Compra(Entrada):
+    fornecedor: Fornecedor
+
     def descricao(self):
         return "Compra Fornecedor"
 
 
 @dataclass
-class DevolucaoCliente(Entrada):
+class DevCliente(Entrada):
     cliente: Cliente
 
     def descricao(self):
-        return "Devolucao Cliente"
+        return "Devolução cliente"
 
 
 @dataclass
@@ -53,6 +55,8 @@ class Saida(Movimento, ABC):
 
 @dataclass
 class Venda(Saida):
+    cliente: Cliente
+
     def descricao(self):
         return "Venda"
 
