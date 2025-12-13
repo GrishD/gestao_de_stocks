@@ -34,15 +34,15 @@ class Farmacia(abc.ABC):
             if variante.codigo == codigo:
                 return variante
 
-    def vende_stock(self, codigo: int, quantidade: int):
+    def vende_stock(self, codigo: int, quantidade: int, cliente: str):
         v = self.obtem_variante(codigo)
         if v:
-            v.vender(quantidade)
+            v.vender(quantidade, cliente)
 
-    def receciona_stock(self, codigo: int, quantidade: int):
+    def receciona_stock(self, codigo: int, quantidade: int, fornecedor: str):
         v = self.obtem_variante(codigo)
         if v:
-            v.receber(quantidade)
+            v.receber(quantidade, fornecedor)
 
     def ajusta_stock(self, codigo: int, quantidade: int, motivo: str):
         v = self.obtem_variante(codigo)
