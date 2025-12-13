@@ -1,4 +1,5 @@
 from dataclasses import dataclass, field
+from datetime import datetime
 
 from medicamento import VarianteStock, Medicamento, Cliente, Fornecedor
 
@@ -25,6 +26,7 @@ class Farmacia:
             dose_mg=dose_mg,
             stock_atual=stock_inicial,
             stock_minimo=stock_minimo,
+            obtem_tempo_atual=datetime.now
         )
         self.variantes.append(variante)
 

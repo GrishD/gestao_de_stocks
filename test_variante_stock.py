@@ -11,10 +11,11 @@ def test_variante_stock():
         dose_mg=1000,
         medicamento=Medicamento("paracetamol", "analgésicos e antipiréticos"),
         tamanho=20,
+        obtem_tempo_atual=lambda: datetime(2024, 1, 1, 10, 0, 0),
     )
 
-    assert variante.codigo == 1234567
-    assert variante.dose_mg == 1000
+    assert variante.codigo == 1234567, "código errado"
+    assert variante.dose_mg == 1000, "dose mg errada"
     assert variante.medicamento == Medicamento("paracetamol", "analgésicos e antipiréticos")
     assert variante.tamanho == 20
     assert variante.stock_minimo == 0
@@ -23,9 +24,7 @@ def test_variante_stock():
     assert len(variante.movimentos) == 1
     assert variante.movimentos[0].valor == 0
     assert variante.movimentos[0].descricao() == "Movimento inicial"
-    # diferença entre o tempo de criação do movimento e o teste seja desconsiderada
-    diferenca_datas = datetime.now() - variante.movimentos[0].data
-    assert diferenca_datas.total_seconds() < 1
+    assert variante.movimentos[0].data == datetime(2024, 1, 1, 10, 0, 0)
 
 
 def test_sem_alerta():
@@ -34,7 +33,8 @@ def test_sem_alerta():
         dose_mg=1000,
         medicamento=Medicamento("paracetamol", "analgésicos e antipiréticos"),
         tamanho=20,
-        stock_atual=40
+        stock_atual=40,
+        obtem_tempo_atual=datetime.now,
     )
 
     assert variante.stock_minimo == 0
@@ -47,7 +47,8 @@ def test_ajuste():
         dose_mg=1000,
         medicamento=Medicamento("paracetamol", "analgésicos e antipiréticos"),
         tamanho=20,
-        stock_atual=40
+        stock_atual=40,
+        obtem_tempo_atual=datetime.now,
     )
 
     variante.ajustar(20, "roubo")
@@ -65,7 +66,8 @@ def test_venda():
         dose_mg=1000,
         medicamento=Medicamento("paracetamol", "analgésicos e antipiréticos"),
         tamanho=20,
-        stock_atual=40
+        stock_atual=40,
+        obtem_tempo_atual=datetime.now,
     )
 
     variante.vender(2, cliente=Cliente("José Pedro Pinto", 1))
@@ -85,6 +87,7 @@ def test_dev_fornecedor():
         tamanho=20,
         stock_atual=40,
         stock_minimo=40,
+        obtem_tempo_atual=datetime.now,
     )
 
     variante.devolver_fornecedor(2, fornecedor=Fornecedor("plural", 345))
@@ -102,6 +105,7 @@ def test_venda_com_alerta():
         tamanho=20,
         stock_atual=40,
         stock_minimo=35,
+        obtem_tempo_atual=datetime.now,
     )
 
     variante.vender(10, cliente=Cliente("Pedro Luís Sousa", 2))
@@ -119,6 +123,7 @@ def test_compra():
         tamanho=20,
         stock_atual=40,
         stock_minimo=35,
+        obtem_tempo_atual=datetime.now,
     )
 
     variante.receber(10, fornecedor=Fornecedor("plural", 345))
@@ -138,6 +143,7 @@ def test_entrada_dev_cliente():
         tamanho=20,
         stock_atual=40,
         stock_minimo=35,
+        obtem_tempo_atual=datetime.now,
     )
 
     variante.devolver_por_cliente(10, cliente=Cliente("Paulo Santos", 3))
