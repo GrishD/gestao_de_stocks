@@ -5,7 +5,7 @@ from typing import Callable
 from cliente import Cliente
 from fornecedor import Fornecedor
 from medicamento import VarianteStock, Medicamento
-from movimento import Compra, Venda, Ajuste, DevFornecedor, DevCliente
+from variante_stock import Compra, Venda, Ajuste, DevFornecedor, DevCliente
 
 
 @dataclass
@@ -25,7 +25,8 @@ class Farmacia:
             stock_inicial: int,
             stock_minimo: int
     ):
-        # TODO: verificar se código já existe
+        if self.obtem_variante(codigo) is not None:
+            raise CodigoDuplicado(f"código {codigo} já existe")
         variante = VarianteStock(
             medicamento=medicamento,
             codigo=codigo,
@@ -77,8 +78,14 @@ class Farmacia:
                 alertas.append(v)
         return alertas
 
+
 # TODO: Obter info cliente (produto)
 # TODO: procurar cliente por nome
 # TODO: Obter info fornecedor (produto)
 # TODO: procurar fornecedor por nome
 # TODO: procurar variantes stock
+
+
+class CodigoDuplicado(Exception):
+    ...
+    """Código de variante já existente na farmácia."""

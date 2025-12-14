@@ -4,7 +4,7 @@ from cliente import Cliente
 from farmacia import Farmacia
 from fornecedor import Fornecedor
 from medicamento import Medicamento
-from movimento import Ajuste, Venda
+from variante_stock import Ajuste, Venda
 
 
 def check(valor_atual, esperado, msg=""):
@@ -167,7 +167,7 @@ def test_alerta():
     farmacia_dramce.devolve_stock_fornecedor(
         codigo=2345678, quantidade=45, fornecedor=Fornecedor("Alliance Healthcare", 200)
     )
-    
+
     ibuprofeno400x20 = farmacia_dramce.obtem_variante(2345678)
     check(ibuprofeno400x20.stock_atual, 55)
     check(farmacia_dramce.obtem_alertas()[0].codigo, 2345678)

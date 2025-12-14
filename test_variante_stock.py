@@ -3,10 +3,10 @@ from datetime import datetime
 from cliente import Cliente
 from fornecedor import Fornecedor
 from medicamento import VarianteStock, Medicamento
-from movimento import Ajuste, Venda, DevFornecedor, Compra, DevCliente
+from variante_stock import Ajuste, Venda, DevFornecedor, Compra, DevCliente
 
 
-def test_sem_alerta():
+def test_criar_variante():
     variante = VarianteStock(
         codigo=1234567,
         dose_mg=1000,
@@ -135,10 +135,11 @@ def test_entrada_dev_cliente():
     assert variante.movimentos[0].cliente.nome == "Paulo Santos"
 
 
-test_sem_alerta()
+test_criar_variante()
 test_ajuste()
 test_venda()
 test_dev_fornecedor()
 test_venda_com_alerta()
 test_compra()
 test_entrada_dev_cliente()
+print("✅")

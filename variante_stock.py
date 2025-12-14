@@ -7,8 +7,8 @@ from cliente import Cliente
 from fornecedor import Fornecedor
 
 
-@dataclass
 # entradas/saidas delta de unidades, no ajuste: valor absoluto
+@dataclass
 class Movimento(abc.ABC):
     data: datetime
     valor: int
@@ -20,7 +20,13 @@ class Movimento(abc.ABC):
 
 @dataclass
 class Entrada(Movimento, ABC):
-    pass
+    def __post_init__(self):
+        if self.valor <= 0:
+            raise EntradaNegativa("valor de entrada deve ser positivo")
+
+
+class EntradaNegativa(Exception):
+    """Tentativa de entrada com quantidade não positiva."""
 
 
 @dataclass
@@ -48,7 +54,13 @@ class DevCliente(Entrada):
 
 @dataclass
 class Saida(Movimento, ABC):
-    pass
+    def __post_init__(self):
+        if self.valor <= 0:
+            raise SaidaNegativa("valor de saida deve ser positivo")
+
+
+class SaidaNegativa(Exception):
+    """Tentativa de saída com quantidade não positiva."""
 
 
 @dataclass
@@ -71,5 +83,13 @@ class DevFornecedor(Saida):
 class Ajuste(Movimento):
     motivo: str
 
+    def __post_init__(self):
+        if self.valor < 0:
+            raise AjusteNegativo("ajuste não pode ser negativo")
+
     def descricao(self):
         return f"Ajuste: {self.motivo}"
+
+
+class AjusteNegativo(Exception):
+    """Tentativa de ajustar stock para um valor negativo."""
