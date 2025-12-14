@@ -7,8 +7,9 @@ from cliente import Cliente
 from fornecedor import Fornecedor
 
 
-# entradas/saidas delta de unidades, no ajuste: valor absoluto
 @dataclass
+# entradas/saidas delta de unidades, no ajuste: valor absoluto
+# ABC identificada na AF5.1 para descrição
 class Movimento(abc.ABC):
     data: datetime
     valor: int
@@ -19,6 +20,7 @@ class Movimento(abc.ABC):
 
 
 @dataclass
+# ABC identificada na AF5.1 para descrição
 class Entrada(Movimento, ABC):
     def __post_init__(self):
         if self.valor <= 0:
@@ -27,13 +29,6 @@ class Entrada(Movimento, ABC):
 
 class EntradaNegativa(Exception):
     """Tentativa de entrada com quantidade não positiva."""
-
-
-@dataclass
-class MovimentoInicial(Entrada):
-
-    def descricao(self):
-        return "Movimento inicial"
 
 
 @dataclass
@@ -53,6 +48,7 @@ class DevCliente(Entrada):
 
 
 @dataclass
+# ABC identificada na AF5.1 para descrição
 class Saida(Movimento, ABC):
     def __post_init__(self):
         if self.valor <= 0:

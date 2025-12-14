@@ -13,6 +13,7 @@ class Farmacia:
     nome: str
     # utilização de duck typing pois esperamos que algo nos dê uma data sem saber como
     # isto permite facilidade de testar este código e não depender diretamente da data do sistema
+    # Protocolo informal definido na AF5.1
     obtem_tempo_atual: Callable[[], datetime]
     variantes: list[VarianteStock] = field(default_factory=list)
 
@@ -87,5 +88,4 @@ class Farmacia:
 
 
 class CodigoDuplicado(Exception):
-    ...
     """Código de variante já existente na farmácia."""

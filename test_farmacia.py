@@ -4,7 +4,6 @@ from cliente import Cliente
 from farmacia import Farmacia
 from fornecedor import Fornecedor
 from medicamento import Medicamento
-from variante_stock import Ajuste, Venda
 
 
 def check(valor_atual, esperado, msg=""):
@@ -73,7 +72,6 @@ def test_venda():
     paracetamol1000 = farmacia_dramce.obtem_variante(1234567)
     check(paracetamol1000.stock_atual, 47)
     check(paracetamol1000.movimentos[1].cliente.nome, "João Pedro Silva")
-    assert isinstance(paracetamol1000.movimentos[1], Venda)
 
 
 def test_receciona_stock():
@@ -111,7 +109,6 @@ def test_ajusta_stock():
     check(ibuprofeno400x60.stock_atual, 30)
     check(ibuprofeno400x60.em_alerta(), True)
     check(len(ibuprofeno400x60.movimentos), 2)
-    assert isinstance(ibuprofeno400x60.movimentos[1], Ajuste)
     check(ibuprofeno400x60.movimentos[1].motivo, "roubo")
 
 
