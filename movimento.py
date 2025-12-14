@@ -8,6 +8,7 @@ from fornecedor import Fornecedor
 
 
 @dataclass
+# entradas/saidas delta de unidades, no ajuste: valor absoluto
 class Movimento(abc.ABC):
     data: datetime
     valor: int

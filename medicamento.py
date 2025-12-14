@@ -17,6 +17,8 @@ class VarianteStock:
     medicamento: Medicamento
     stock_atual: int = 0
     stock_minimo: int = 0
+    # histórico de movimentos para obter relatórios respeitando a ordem cronológica
+    # uso de default_factory para criar uma lista nova por instância e evitar partilha da lista entre objetos
     movimentos: list[Movimento] = field(default_factory=list)
 
     def dar_entrada(self, entrada: Entrada):
@@ -27,9 +29,11 @@ class VarianteStock:
         self.stock_atual -= saida.valor
         self.movimentos.append(saida)
 
+    # representa o stock total (não um delta)
     def ajustar(self, ajuste: Ajuste):
         self.stock_atual = ajuste.valor
         self.movimentos.append(ajuste)
 
+    # alerta quando o stock está igual ou inferior ao mínimo
     def em_alerta(self):
         return self.stock_atual <= self.stock_minimo

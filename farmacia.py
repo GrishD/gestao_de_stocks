@@ -35,6 +35,7 @@ class Farmacia:
             stock_minimo=stock_minimo,
         )
         # seria interessante saber o fornecedor inicial...
+        # faz ajuste inicial para registar o stock inicial no histórico
         variante.ajustar(Ajuste(data=self.obtem_tempo_atual(), valor=stock_inicial, motivo="Entrada inicial"))
         self.variantes.append(variante)
 
@@ -68,6 +69,7 @@ class Farmacia:
         if v:
             v.dar_entrada(DevCliente(data=self.obtem_tempo_atual(), valor=quantidade, cliente=cliente))
 
+    # retorna apenas variantes em alerta (filtro)
     def obtem_alertas(self):
         alertas = []
         for v in self.variantes:
