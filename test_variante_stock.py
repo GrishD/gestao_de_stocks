@@ -3,7 +3,7 @@ from datetime import datetime
 from cliente import Cliente
 from fornecedor import Fornecedor
 from medicamento import VarianteStock, Medicamento
-from variante_stock import Ajuste, Venda, DevFornecedor, Compra, DevCliente, Saida
+from movimento import Ajuste, Venda, DevFornecedor, Compra, DevCliente, Saida
 
 
 def test_criar_variante():

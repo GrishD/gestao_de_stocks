@@ -2,7 +2,7 @@ from datetime import datetime
 from typing import Callable
 
 from medicamento import VarianteStock, Medicamento
-from variante_stock import Ajuste
+from movimento import Ajuste
 
 
 class GestaoVariantes:

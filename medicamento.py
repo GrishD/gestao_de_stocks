@@ -1,6 +1,6 @@
 from dataclasses import dataclass, field
 
-from variante_stock import Movimento, Ajuste, Entrada, Saida
+from movimento import Movimento, Ajuste, Entrada, Saida
 
 
 @dataclass

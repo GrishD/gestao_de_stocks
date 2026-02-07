@@ -6,7 +6,7 @@ from medicamento import (
     VarianteStock,
     Medicamento, StockInicialNegativo,
 )
-from variante_stock import (
+from movimento import (
     Venda,
     Ajuste,
     Compra,
