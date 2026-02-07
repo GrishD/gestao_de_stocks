@@ -21,7 +21,7 @@ def test_criacao_stock_negativo():
         VarianteStock(
             codigo=111,
             dose_mg=500,
-            medicamento=Medicamento("Aspirina", "Analgésicos"),
+            medicamento=Medicamento(1234567, "Aspirina", "Analgésicos"),
             tamanho=20,
             stock_atual=-1,
         )
@@ -34,7 +34,7 @@ def test_saida_com_quantidade_invalida():
     variante = VarianteStock(
         codigo=444,
         dose_mg=500,
-        medicamento=Medicamento("Aspirina", "Analgésicos"),
+        medicamento=Medicamento(1234567, "Aspirina", "Analgésicos"),
         tamanho=20,
         stock_atual=5,
     )
@@ -53,7 +53,7 @@ def test_entrada_com_quantidade_invalida():
     variante = VarianteStock(
         codigo=555,
         dose_mg=500,
-        medicamento=Medicamento("Aspirina", "Analgésicos"),
+        medicamento=Medicamento(1234567, "Aspirina", "Analgésicos"),
         tamanho=20,
     )
     for descricao, valor in [("negativa", -10), ("zero", 0)]:
@@ -73,7 +73,7 @@ def test_ajuste_negativo():
     variante = VarianteStock(
         codigo=666,
         dose_mg=500,
-        medicamento=Medicamento("Aspirina", "Analgésicos"),
+        medicamento=Medicamento(1234567,"Aspirina", "Analgésicos"),
         tamanho=20,
         stock_atual=5,
     )

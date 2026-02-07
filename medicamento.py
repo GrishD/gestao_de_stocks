@@ -5,6 +5,7 @@ from variante_stock import Movimento, Ajuste, Entrada, Saida
 
 @dataclass
 class Medicamento:
+    codigo: int
     nome: str
     classe: str
 

@@ -18,7 +18,7 @@ def test_criar_variante():
 
     farmacia_dramce.cria_variante(
         codigo=1234567,
-        medicamento=Medicamento("Paracetamol", "Analgésicos e Antipiréticos"),
+        medicamento=Medicamento(11, "Paracetamol", "Analgésicos e Antipiréticos"),
         tamanho=20,
         dose_mg=1000,
         stock_inicial=50,
@@ -41,7 +41,7 @@ def test_stock_minimo():
 
     farmacia_dramce.cria_variante(
         codigo=3456789,
-        medicamento=Medicamento("Ibuprofeno", "Anti-inflamatórios não esteróides"),
+        medicamento=Medicamento(11, "Ibuprofeno", "Anti-inflamatórios não esteróides"),
         tamanho=60,
         dose_mg=400,
         stock_inicial=80,
@@ -60,7 +60,7 @@ def test_venda():
     farmacia_dramce = Farmacia(nome="Farmácia Dramce", obtem_tempo_atual=lambda: datetime(2024, 1, 1, 10, 0, 0))
     farmacia_dramce.cria_variante(
         codigo=1234567,
-        medicamento=Medicamento("Paracetamol", "Analgésicos e Antipiréticos"),
+        medicamento=Medicamento(11, "Paracetamol", "Analgésicos e Antipiréticos"),
         tamanho=20,
         dose_mg=1000,
         stock_inicial=50,
@@ -78,7 +78,7 @@ def test_receciona_stock():
     farmacia_dramce = Farmacia(nome="Farmácia Dramce", obtem_tempo_atual=lambda: datetime(2024, 1, 1, 10, 0, 0))
     farmacia_dramce.cria_variante(
         codigo=2345678,
-        medicamento=Medicamento("Ibuprofeno", "Anti-inflamatórios não esteróides"),
+        medicamento=Medicamento(11, "Ibuprofeno", "Anti-inflamatórios não esteróides"),
         tamanho=20,
         dose_mg=400,
         stock_inicial=70,
@@ -96,7 +96,7 @@ def test_ajusta_stock():
     farmacia_dramce = Farmacia(nome="Farmácia Dramce", obtem_tempo_atual=lambda: datetime(2024, 1, 1, 10, 0, 0))
     farmacia_dramce.cria_variante(
         codigo=3456789,
-        medicamento=Medicamento("Ibuprofeno", "Anti-inflamatórios não esteróides"),
+        medicamento=Medicamento(11, "Ibuprofeno", "Anti-inflamatórios não esteróides"),
         tamanho=60,
         dose_mg=400,
         stock_inicial=70,
@@ -116,7 +116,7 @@ def test_devolve_fornecedor():
     farmacia_dramce = Farmacia(nome="Farmácia Dramce", obtem_tempo_atual=lambda: datetime(2024, 1, 1, 10, 0, 0))
     farmacia_dramce.cria_variante(
         codigo=2345678,
-        medicamento=Medicamento("Ibuprofeno", "Anti-inflamatórios não esteróides"),
+        medicamento=Medicamento(11, "Ibuprofeno", "Anti-inflamatórios não esteróides"),
         tamanho=20,
         dose_mg=400,
         stock_inicial=100,
@@ -136,7 +136,7 @@ def test_devolve_cliente():
     farmacia_dramce = Farmacia(nome="Farmácia Dramce", obtem_tempo_atual=lambda: datetime(2024, 1, 1, 10, 0, 0))
     farmacia_dramce.cria_variante(
         codigo=2345678,
-        medicamento=Medicamento("Ibuprofeno", "Anti-inflamatórios não esteróides"),
+        medicamento=Medicamento(11, "Ibuprofeno", "Anti-inflamatórios não esteróides"),
         tamanho=20,
         dose_mg=400,
         stock_inicial=100,
@@ -154,7 +154,7 @@ def test_alerta():
     farmacia_dramce = Farmacia(nome="Farmácia Dramce", obtem_tempo_atual=lambda: datetime(2024, 1, 1, 10, 0, 0))
     farmacia_dramce.cria_variante(
         codigo=2345678,
-        medicamento=Medicamento("Ibuprofeno", "Anti-inflamatórios não esteróides"),
+        medicamento=Medicamento(11, "Ibuprofeno", "Anti-inflamatórios não esteróides"),
         tamanho=20,
         dose_mg=400,
         stock_inicial=100,
