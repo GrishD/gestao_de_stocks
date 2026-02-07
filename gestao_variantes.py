@@ -1,17 +1,17 @@
-from dataclasses import field, dataclass
-
-from medicamento import VarianteStock, Medicamento
-from variante_stock import Ajuste
 from datetime import datetime
 from typing import Callable
 
-@dataclass
+from medicamento import VarianteStock, Medicamento
+from variante_stock import Ajuste
+
+
 class GestaoVariantes:
     # utilização de duck typing pois esperamos que algo nos dê uma data sem saber como
     # isto permite facilidade de testar este código e não depender diretamente da data do sistema
     # Protocolo informal definido na AF5.1
-    obtem_tempo_atual: Callable[[], datetime]
-    variantes: list[VarianteStock] = field(default_factory=list)
+    def __init__(self, obtem_tempo_atual: Callable[[], datetime]):
+        self.obtem_tempo_atual = obtem_tempo_atual
+        self.variantes: list[VarianteStock] = []
 
     def cria_variante(
             self,

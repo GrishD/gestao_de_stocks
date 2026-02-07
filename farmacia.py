@@ -5,10 +5,12 @@ from cliente import Cliente
 from fornecedor import Fornecedor
 from gestao_variantes import GestaoVariantes
 from variante_stock import Compra, Venda, Ajuste, DevFornecedor, DevCliente
+from gestao_medicamento import GestaoMedicamento
 
-class Farmacia(GestaoVariantes):
-    def __init__(self, nome: str, obtem_tempo_atual: Callable[[], datetime]):
-        super().__init__(obtem_tempo_atual)
+class Farmacia(GestaoVariantes, GestaoMedicamento):
+    def __init__(self, nome: str, obtem_tempo_atual: Callable[[], datetime] = datetime.now):
+        GestaoVariantes.__init__(self, obtem_tempo_atual=obtem_tempo_atual)
+        GestaoMedicamento.__init__(self)
         self.nome = nome
 
     def vende_stock(self, codigo: int, quantidade: int, cliente: Cliente):
