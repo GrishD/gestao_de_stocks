@@ -12,14 +12,15 @@ def _ler_int(msg: str) -> int:
 def _mostrar_menu() -> None:
     print("\n=== Menu Farmacia ===")
     print("1. Criar medicamento")
-    print("2. Sair")
+    print("2. Listar medicamentos")
+    print("3. Sair")
 
 
 def main() -> None:
-    farmacia_dramce = Farmacia(nome="Farmacia Dramce")
+    farmacia_dramce = Farmacia(nome="Farmácia Dramce")
     while True:
         _mostrar_menu()
-        escolha = _ler_int("Opcao: ")
+        escolha = _ler_int("Opção: ")
         if escolha == 1:
             codigo= _ler_int(" Introduza o código do medicamento: ")
             nome= input(" Introduza o nome do medicamento: ")
@@ -27,9 +28,13 @@ def main() -> None:
             farmacia_dramce.cria_medicamento(codigo, nome, classe)
             break
         if escolha == 2:
+            for med in farmacia_dramce.medicamentos:
+                print(med)
+            break
+        if escolha == 3:
             print("A sair...")
             break
-        print("Opcao invalida.")
+        print("Opção inválida.")
 
 
 
