@@ -1,4 +1,4 @@
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 
 from movimento import Movimento, Ajuste, Entrada, Saida
 
@@ -9,28 +9,34 @@ class Medicamento:
     nome: str
     classe: str
 
+class Variante:
+    def __init__(self, codigo: int, dose_mg: int, tamanho: int):
+        if codigo <= 0:
+            raise CodigoInvalido("código deve ser positivo")
+        if dose_mg <= 0:
+            raise DoseInvalida("dose_mg deve ser positiva")
+        if tamanho <= 0:
+            raise TamanhoInvalido("tamanho deve ser positivo")
+        self.codigo = codigo
+        self.dose_mg = dose_mg
+        self.tamanho = tamanho
 
-@dataclass
-class VarianteStock:
-    codigo: int
-    dose_mg: int
-    tamanho: int
-    medicamento: Medicamento
-    stock_atual: int = 0
-    stock_minimo: int = 0
+class Stock:
     # histórico de movimentos para obter relatórios respeitando a ordem cronológica
     # uso de default_factory para criar uma lista nova por instância e evitar partilha da lista entre objetos
-    movimentos: list[Movimento] = field(default_factory=list)
-
-    def __post_init__(self):
-        if self.codigo <= 0:
-            raise CodigoInvalido("codigo deve ser positivo")
-        if self.dose_mg <= 0:
-            raise DoseInvalida("dose_mg deve ser positiva")
-        if self.tamanho <= 0:
-            raise TamanhoInvalido("tamanho deve ser positivo")
-        if self.stock_atual < 0:
+    def __init__(
+        self,
+        medicamento: Medicamento,
+        stock_atual: int = 0,
+        stock_minimo: int = 0,
+        movimentos: list[Movimento] | None = None,
+    ):
+        if stock_atual < 0:
             raise StockInicialNegativo("stock inicial não pode ser negativo")
+        self.medicamento = medicamento
+        self.stock_atual = stock_atual
+        self.stock_minimo = stock_minimo
+        self.movimentos = [] if movimentos is None else movimentos
 
     def dar_entrada(self, entrada: Entrada):
         self.stock_atual += entrada.valor
@@ -48,6 +54,24 @@ class VarianteStock:
     # alerta quando o stock está igual ou inferior ao mínimo
     def em_alerta(self):
         return self.stock_atual <= self.stock_minimo
+
+class VarianteStock(Variante, Stock):
+    def __init__(
+        self,
+        codigo: int,
+        dose_mg: int,
+        tamanho: int,
+        medicamento: Medicamento,
+        stock_atual: int = 0,
+        stock_minimo: int = 0,
+    ):
+        Variante.__init__(self, codigo=codigo, dose_mg=dose_mg, tamanho=tamanho)
+        Stock.__init__(
+            self,
+            medicamento=medicamento,
+            stock_atual=stock_atual,
+            stock_minimo=stock_minimo,
+        )
 
 
 class CodigoInvalido(ValueError):
