@@ -7,7 +7,7 @@ from model.movimento import Compra, Venda, Ajuste, DevFornecedor, DevCliente
 class Farmacia(GestaoMedicamento):
 
     def __init__(self, nome: str, obtem_tempo_atual: Callable[[], datetime] = datetime.now):
-        GestaoMedicamento.__init__(self, obtem_tempo_atual=obtem_tempo_atual)
+        super().__init__(obtem_tempo_atual=obtem_tempo_atual)
         self.nome = nome
 
     def vende_stock(self, codigo: int, quantidade: int, codigo_cliente: int):

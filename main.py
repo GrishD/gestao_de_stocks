@@ -1,5 +1,10 @@
+import csv
+import os
+from datetime import datetime
+
 from farmacia import Farmacia
 from gestao_medicamentos import CodigoDuplicado
+from model.movimento import Compra, Venda, Ajuste, DevFornecedor, DevCliente
 
 
 def _mostrar_menu() -> None:
@@ -37,9 +42,97 @@ def _ler_str(msg: str) -> str:
         except ValueError:
             print("Entrada invalida. Tente novamente.")
 
+
+def _parse_data(valor: str) -> datetime:
+    return datetime.fromisoformat(valor)
+
+
+def _carregar_movimentos(farmacia: Farmacia, caminho: str) -> None:
+    if not os.path.exists(caminho):
+        return
+    with open(caminho, newline="", encoding="utf-8") as f:
+        leitor = csv.DictReader(f)
+        for linha, row in enumerate(leitor, start=2):
+            try:
+                codigo = int(row["codigo_medicamento"])
+                med = farmacia.obtem_medicamento(codigo)
+                if med is None:
+                    farmacia.cria_medicamento(
+                        codigo=codigo,
+                        nome=row["nome"],
+                        dose_mg=int(row["dose_mg"]),
+                        tamanho=int(row["tamanho"]),
+                        stock_inicial=0,
+                        stock_minimo=int(row["stock_minimo"]),
+                    )
+                    med = farmacia.obtem_medicamento(codigo)
+                    if med is not None:
+                        med.stock_atual = 0
+                        med.movimentos = []
+                tipo = row["tipo"]
+                valor = int(row["valor"])
+                data = _parse_data(row["data"])
+                if tipo == "Compra":
+                    med.dar_entrada(Compra(data=data, valor=valor, codigo_fornecedor=int(row["codigo_fornecedor"])))
+                elif tipo == "Venda":
+                    med.dar_saida(Venda(data=data, valor=valor, codigo_cliente=int(row["codigo_cliente"])))
+                elif tipo == "Ajuste":
+                    med.ajustar(Ajuste(data=data, valor=valor, motivo=row["motivo"]))
+                elif tipo == "DevFornecedor":
+                    med.dar_saida(DevFornecedor(data=data, valor=valor, codigo_fornecedor=int(row["codigo_fornecedor"])))
+                elif tipo == "DevCliente":
+                    med.dar_entrada(DevCliente(data=data, valor=valor, codigo_cliente=int(row["codigo_cliente"])))
+                else:
+                    print(f"Tipo desconhecido na linha {linha}: {tipo}")
+            except (KeyError, ValueError) as e:
+                print(f"Erro em movimentos.csv linha {linha}: {e}")
+
+
+def _guardar_movimentos(farmacia: Farmacia, caminho: str) -> None:
+    linhas = []
+    for med in farmacia.medicamentos:
+        for mov in med.movimentos:
+            linhas.append({
+                "codigo_medicamento": med.codigo,
+                "nome": med.nome,
+                "dose_mg": med.dose_mg,
+                "tamanho": med.tamanho,
+                "stock_minimo": med.stock_minimo,
+                "tipo": mov.__class__.__name__,
+                "valor": mov.valor,
+                "data": mov.data,
+                "descricao": mov.descricao(),
+                "codigo_cliente": getattr(mov, "codigo_cliente", ""),
+                "codigo_fornecedor": getattr(mov, "codigo_fornecedor", ""),
+                "motivo": getattr(mov, "motivo", ""),
+            })
+    linhas.sort(key=lambda l: l["data"])
+    with open(caminho, "w", newline="", encoding="utf-8") as f_mov:
+        escritor = csv.DictWriter(
+            f_mov,
+            fieldnames=[
+                "codigo_medicamento",
+                "nome",
+                "dose_mg",
+                "tamanho",
+                "stock_minimo",
+                "tipo",
+                "valor",
+                "data",
+                "descricao",
+                "codigo_cliente",
+                "codigo_fornecedor",
+                "motivo",
+            ],
+        )
+        escritor.writeheader()
+        for linha in linhas:
+            escritor.writerow(linha)
+
+
 def main() -> None:
     farmacia_dramce = Farmacia(nome="Farmácia Dramce")
-    # TODO ler csv
+    _carregar_movimentos(farmacia_dramce, "movimentos.csv")
     while True:
         _mostrar_menu()
         escolha = _ler_char("Opção: ").upper()
@@ -109,27 +202,9 @@ def main() -> None:
                 for med in alertas:
                     print(f"- {med.codigo} | {med.nome} | stock {med.stock_atual} | minimo {med.stock_minimo}")
 
-
         elif escolha == 'X':
-            import pandas as pd
-            linhas = []
-            for med in farmacia_dramce.medicamentos:
-                for mov in med.movimentos:
-                    linhas.append({
-                        "codigo_medicamento": med.codigo,
-                        "nome": med.nome,
-                        "tipo": mov.__class__.__name__,
-                        "valor": mov.valor,
-                        "data": mov.data,
-                        "descricao": mov.descricao(),
-                        "codigo_cliente": getattr(mov, "codigo_cliente", ""),
-                        "codigo_fornecedor": getattr(mov, "codigo_fornecedor", ""),
-                        "motivo": getattr(mov, "motivo", ""),
-                    })
-            df = pd.DataFrame(linhas)
-            caminho = _ler_str(" Guardado em 'movimentos.csv' ")
-            df.to_csv(caminho, index=False)
-            print(f"Movimentos exportados para {caminho}")
+            _guardar_movimentos(farmacia_dramce, "movimentos.csv")
+            print("Movimentos exportados para movimentos.csv")
             print("A sair...")
         else:
             print(f"Opção inválida: {escolha}")
