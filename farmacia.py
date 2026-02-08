@@ -24,8 +24,9 @@ class Farmacia(GestaoMedicamento):
 
     def ajusta_stock(self, codigo: int, quantidade: int, motivo: str):
         med = self.obtem_medicamento(codigo)
-        if med:
-            med.ajustar(Ajuste(data=self.obtem_tempo_atual(), valor=quantidade, motivo=motivo))
+        if med is None:
+            raise MedicamentoInexistente(f"código {codigo} não existe")
+        med.ajustar(Ajuste(data=self.obtem_tempo_atual(), valor=quantidade, motivo=motivo))
 
     def devolve_stock_fornecedor(self, codigo: int, quantidade: int, codigo_fornecedor: int):
         med = self.obtem_medicamento(codigo)

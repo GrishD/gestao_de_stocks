@@ -56,8 +56,20 @@ def test_rececionar_medicamento_inexistente():
     except MedicamentoInexistente:
         pass
 
+def test_ajustar_stock_medicamento_inexistente():
+    farmacia_dramce = Farmacia(nome="Farmácia Dramce", obtem_tempo_atual=lambda: datetime(2024, 1, 1, 10, 0, 0))
+    try:
+        farmacia_dramce.ajusta_stock(
+            codigo=123,
+            quantidade=5,
+            motivo= "roubo",
+        )
+        raise AssertionError("Medicamento inexistente")
+    except MedicamentoInexistente:
+        pass
 
 test_criar_medicamento_codigo_duplicado()
 test_vender_medicamento_inexistente()
 test_rececionar_medicamento_inexistente()
+test_ajustar_stock_medicamento_inexistente()
 print("✅")
