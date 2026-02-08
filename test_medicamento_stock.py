@@ -1,6 +1,6 @@
 from datetime import datetime
 
-from model.cliente import Cliente
+
 from model.fornecedor import Fornecedor
 from model.medicamento import MedicamentoStock
 from model.movimento import Ajuste, Venda, DevFornecedor, Compra, DevCliente, Saida
@@ -51,13 +51,13 @@ def test_venda():
         stock_atual=40,
     )
 
-    medicamento.dar_saida(Venda(valor=2, cliente=Cliente("José Pedro Pinto", 1), data=datetime(2024, 1, 1, 10, 0, 0)))
+    medicamento.dar_saida(Venda(valor=2, codigo_cliente= 1, data=datetime(2024, 1, 1, 10, 0, 0)))
 
     assert medicamento.stock_atual == 38
     assert len(medicamento.movimentos) == 1
     assert medicamento.movimentos[0].valor == 2
     assert medicamento.movimentos[0].descricao() == "Venda"
-    assert medicamento.movimentos[0].cliente.nome == "José Pedro Pinto"
+    assert medicamento.movimentos[0].codigo_cliente == 1
 
 
 def test_dev_fornecedor():
@@ -89,11 +89,11 @@ def test_venda_com_alerta():
         stock_minimo=35,
     )
 
-    medicamento.dar_saida(Venda(valor=10, cliente=Cliente("Pedro Luís Sousa", 2), data=datetime(2024, 1, 1, 10, 0, 0)))
+    medicamento.dar_saida(Venda(valor=10, codigo_cliente= 2, data=datetime(2024, 1, 1, 10, 0, 0)))
 
     assert medicamento.stock_atual == 30
     assert medicamento.em_alerta() is True
-    assert medicamento.movimentos[0].cliente.nome == "Pedro Luís Sousa"
+    assert medicamento.movimentos[0].codigo_cliente == 2
 
 
 def test_compra():
@@ -125,14 +125,14 @@ def test_entrada_dev_cliente():
         stock_minimo=35,
     )
 
-    medicamento.dar_entrada(DevCliente(valor=10, cliente=Cliente("Paulo Santos", 3), data=datetime(2024, 1, 1, 10, 0, 0)))
+    medicamento.dar_entrada(DevCliente(valor=10, codigo_cliente=3, data=datetime(2024, 1, 1, 10, 0, 0)))
 
     assert medicamento.stock_atual == 50
     assert medicamento.em_alerta() is False
     assert len(medicamento.movimentos) == 1
     assert medicamento.movimentos[0].valor == 10
     assert medicamento.movimentos[0].descricao() == "Devolução cliente"
-    assert medicamento.movimentos[0].cliente.nome == "Paulo Santos"
+    assert medicamento.movimentos[0].codigo_cliente == 3
 
 
 # este teste prova que usar uma subclasse é possível e passa na mesa (LSP)

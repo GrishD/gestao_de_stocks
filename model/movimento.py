@@ -3,7 +3,6 @@ from abc import ABC
 from dataclasses import dataclass
 from datetime import datetime
 
-from model.cliente import Cliente
 from model.fornecedor import Fornecedor
 
 
@@ -41,7 +40,7 @@ class Compra(Entrada):
 
 @dataclass
 class DevCliente(Entrada):
-    cliente: Cliente
+    codigo_cliente: int
 
     def descricao(self):
         return "Devolução cliente"
@@ -61,7 +60,7 @@ class SaidaNegativa(Exception):
 
 @dataclass
 class Venda(Saida):
-    cliente: Cliente
+    codigo_cliente: int
 
     def descricao(self):
         return "Venda"

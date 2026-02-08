@@ -5,6 +5,7 @@ def _mostrar_menu() -> None:
     print("\n=== Menu Farmacia ===")
     print("1. Criar medicamento")
     print("2. Listar medicamentos")
+    print("3. Vender medicamento")
     print("X. Sair")
 
 
@@ -39,7 +40,15 @@ def main() -> None:
 
         elif escolha == '2':
             for med in farmacia_dramce.medicamentos:
-                print(med.codigo, med.nome, med.dose_mg)
+                print(med.codigo, med.nome, med.dose_mg, med.stock_atual)
+
+        elif escolha == '3':
+            codigo_med = _ler_int("Codigo do medicamento ")
+            quantidade = _ler_int("Quantidade: ")
+            codigo_cliente = _ler_int("Codigo do cliente: ")
+            farmacia_dramce.vende_stock(codigo_med, quantidade,codigo_cliente)
+
+            print("Venda registada")
 
         elif escolha == 'X':
             print("A sair...")

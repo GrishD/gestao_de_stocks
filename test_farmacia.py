@@ -1,6 +1,5 @@
 from datetime import datetime
 
-from model.cliente import Cliente
 from farmacia import Farmacia
 from model.fornecedor import Fornecedor
 
@@ -66,11 +65,11 @@ def test_venda():
         stock_minimo=30
     )
 
-    farmacia_dramce.vende_stock(codigo=1234567, quantidade=3, cliente=Cliente("João Pedro Silva", 100))
+    farmacia_dramce.vende_stock(codigo=1234567, quantidade=3, codigo_cliente=100)
 
     paracetamol1000 = farmacia_dramce.obtem_medicamento(1234567)
     check(paracetamol1000.stock_atual, 47)
-    check(paracetamol1000.movimentos[1].cliente.nome, "João Pedro Silva")
+    check(paracetamol1000.movimentos[1].codigo_cliente, 100)
 
 
 def test_receciona_stock():
@@ -142,11 +141,11 @@ def test_devolve_cliente():
         stock_minimo=60
     )
 
-    farmacia_dramce.devolve_venda_cliente(codigo=2345678, quantidade=1, cliente=Cliente("Maria Alice Ferreira", 58))
+    farmacia_dramce.devolve_venda_cliente(codigo=2345678, quantidade=1, codigo_cliente= 58)
 
     ibuprofeno400x20 = farmacia_dramce.obtem_medicamento(2345678)
     check(ibuprofeno400x20.stock_atual, 101)
-    check(ibuprofeno400x20.movimentos[1].cliente.nome, "Maria Alice Ferreira")
+    check(ibuprofeno400x20.movimentos[1].codigo_cliente, 58)
 
 
 def test_alerta():

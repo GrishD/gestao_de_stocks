@@ -1,6 +1,5 @@
 from datetime import datetime
 
-from model.cliente import Cliente
 from model.fornecedor import Fornecedor
 from model.medicamento import (
     MedicamentoStock, StockInicialNegativo,
@@ -39,7 +38,7 @@ def test_saida_com_quantidade_invalida():
     )
     for descricao, valor in [("nula", 0), ("negativa", -3)]:
         try:
-            medicamento.dar_saida(Venda(valor=valor, cliente=Cliente("ToZé", 2), data=datetime(2024, 1, 1, 10, 0, 0)))
+            medicamento.dar_saida(Venda(valor=valor, codigo_cliente=2, data=datetime(2024, 1, 1, 10, 0, 0)))
             raise AssertionError(f"quantidade de saida {descricao} deveria falhar")
         except SaidaNegativa:
             pass
