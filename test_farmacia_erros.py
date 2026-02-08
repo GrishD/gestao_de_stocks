@@ -1,12 +1,12 @@
 from datetime import datetime
 
 from farmacia import Farmacia
-from gestao_variantes import CodigoDuplicado
+from gestao_medicamentos import CodigoDuplicado
 
 
 def test_codigo_duplicado():
     farmacia_dramce = Farmacia(nome="Farmácia Dramce", obtem_tempo_atual=lambda: datetime(2024, 1, 1, 10, 0, 0))
-    farmacia_dramce.cria_variante(
+    farmacia_dramce.cria_medicamento(
         codigo=9999999,
         nome="Paracetamol",
         tamanho=20,
@@ -16,7 +16,7 @@ def test_codigo_duplicado():
     )
 
     try:
-        farmacia_dramce.cria_variante(
+        farmacia_dramce.cria_medicamento(
             codigo=9999999,
             nome= "Paracetamol",
             tamanho=20,
@@ -28,7 +28,7 @@ def test_codigo_duplicado():
     except CodigoDuplicado:
         pass
 
-    assert len(farmacia_dramce.variantes) == 1
+    assert len(farmacia_dramce.medicamentos) == 1
 
 
 test_codigo_duplicado()

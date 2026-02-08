@@ -5,7 +5,6 @@ def _mostrar_menu() -> None:
     print("\n=== Menu Farmacia ===")
     print("1. Criar medicamento")
     print("2. Listar medicamentos")
-    print("3. Criar variante de medicamento")
     print("X. Sair")
 
 
@@ -26,7 +25,6 @@ def main() -> None:
             break
         if escolha == 3:
             codigo_med = _ler_int("Introduza o código do medicamento: ")
-            codigo_variante = _ler_int("Introduza o código da variante: ")
             tamanho = _ler_int("Introduza o tamanho: ")
             dose = _ler_int("Introduza a dose: ")
             stock_inicial = _ler_int("Introduza o stock inicial: ")

@@ -10,12 +10,12 @@ def check(valor_atual, esperado, msg=""):
         raise AssertionError(f"❌\n\tesperado: {esperado}\n\tobtido:   {valor_atual}\n\t{msg}")
 
 
-def test_criar_variante():
+def test_criar_medicamento():
     farmacia_dramce = Farmacia(nome="Farmácia Dramce", obtem_tempo_atual=lambda: datetime(2024, 1, 1, 10, 0, 0))
-    assert farmacia_dramce.obtem_variante(999) is None
-    check(len(farmacia_dramce.variantes), 0)
+    assert farmacia_dramce.obtem_medicamento(999) is None
+    check(len(farmacia_dramce.medicamentos), 0)
 
-    farmacia_dramce.cria_variante(
+    farmacia_dramce.cria_medicamento(
         codigo=1234567,
         nome= "Paracetamol",
         dose_mg=1000,
@@ -24,8 +24,8 @@ def test_criar_variante():
         stock_minimo=45
     )
 
-    check(len(farmacia_dramce.variantes), 1)
-    paracetamol1000 = (farmacia_dramce.obtem_variante(1234567))
+    check(len(farmacia_dramce.medicamentos), 1)
+    paracetamol1000 = (farmacia_dramce.obtem_medicamento(1234567))
     assert paracetamol1000 is not None
     check(paracetamol1000.nome, "Paracetamol")
     check(paracetamol1000.stock_atual, 50)
@@ -38,7 +38,7 @@ def test_criar_variante():
 def test_stock_minimo():
     farmacia_dramce = Farmacia(nome="Farmácia Dramce", obtem_tempo_atual=lambda: datetime(2024, 1, 1, 10, 0, 0))
 
-    farmacia_dramce.cria_variante(
+    farmacia_dramce.cria_medicamento(
         codigo=3456789,
         nome="Ibuprofeno",
         tamanho=60,
@@ -47,8 +47,8 @@ def test_stock_minimo():
         stock_minimo=60
     )
 
-    check(len(farmacia_dramce.variantes), 1)
-    ibuprofeno400x60 = farmacia_dramce.obtem_variante(3456789)
+    check(len(farmacia_dramce.medicamentos), 1)
+    ibuprofeno400x60 = farmacia_dramce.obtem_medicamento(3456789)
     assert ibuprofeno400x60 is not None
     check(ibuprofeno400x60.stock_atual, 80)
     check(ibuprofeno400x60.stock_minimo, 60)
@@ -57,7 +57,7 @@ def test_stock_minimo():
 
 def test_venda():
     farmacia_dramce = Farmacia(nome="Farmácia Dramce", obtem_tempo_atual=lambda: datetime(2024, 1, 1, 10, 0, 0))
-    farmacia_dramce.cria_variante(
+    farmacia_dramce.cria_medicamento(
         codigo=1234567,
         nome="Paracetamol",
         tamanho=20,
@@ -68,14 +68,14 @@ def test_venda():
 
     farmacia_dramce.vende_stock(codigo=1234567, quantidade=3, cliente=Cliente("João Pedro Silva", 100))
 
-    paracetamol1000 = farmacia_dramce.obtem_variante(1234567)
+    paracetamol1000 = farmacia_dramce.obtem_medicamento(1234567)
     check(paracetamol1000.stock_atual, 47)
     check(paracetamol1000.movimentos[1].cliente.nome, "João Pedro Silva")
 
 
 def test_receciona_stock():
     farmacia_dramce = Farmacia(nome="Farmácia Dramce", obtem_tempo_atual=lambda: datetime(2024, 1, 1, 10, 0, 0))
-    farmacia_dramce.cria_variante(
+    farmacia_dramce.cria_medicamento(
         codigo=2345678,
         nome="Ibuprofeno",
         tamanho=20,
@@ -86,14 +86,14 @@ def test_receciona_stock():
 
     farmacia_dramce.receciona_stock(codigo=2345678, quantidade=30, fornecedor=Fornecedor("Plural", 345))
 
-    ibuprofeno400x20 = farmacia_dramce.obtem_variante(2345678)
+    ibuprofeno400x20 = farmacia_dramce.obtem_medicamento(2345678)
     check(ibuprofeno400x20.stock_atual, 100)
     check(ibuprofeno400x20.movimentos[1].fornecedor.nome, "Plural")
 
 
 def test_ajusta_stock():
     farmacia_dramce = Farmacia(nome="Farmácia Dramce", obtem_tempo_atual=lambda: datetime(2024, 1, 1, 10, 0, 0))
-    farmacia_dramce.cria_variante(
+    farmacia_dramce.cria_medicamento(
         codigo=3456789,
         nome= "Ibuprofeno",
         tamanho=60,
@@ -104,7 +104,7 @@ def test_ajusta_stock():
 
     farmacia_dramce.ajusta_stock(codigo=3456789, quantidade=30, motivo="roubo")
 
-    ibuprofeno400x60 = farmacia_dramce.obtem_variante(3456789)
+    ibuprofeno400x60 = farmacia_dramce.obtem_medicamento(3456789)
     check(ibuprofeno400x60.stock_atual, 30)
     check(ibuprofeno400x60.em_alerta(), True)
     check(len(ibuprofeno400x60.movimentos), 2)
@@ -113,7 +113,7 @@ def test_ajusta_stock():
 
 def test_devolve_fornecedor():
     farmacia_dramce = Farmacia(nome="Farmácia Dramce", obtem_tempo_atual=lambda: datetime(2024, 1, 1, 10, 0, 0))
-    farmacia_dramce.cria_variante(
+    farmacia_dramce.cria_medicamento(
         codigo=2345678,
         nome = "Ibuprofeno",
         tamanho=20,
@@ -126,14 +126,14 @@ def test_devolve_fornecedor():
         codigo=2345678, quantidade=3, fornecedor=Fornecedor("Alliance Healthcare", 200)
     )
 
-    ibuprofeno400x20 = farmacia_dramce.obtem_variante(2345678)
+    ibuprofeno400x20 = farmacia_dramce.obtem_medicamento(2345678)
     check(ibuprofeno400x20.stock_atual, 97)
     check(ibuprofeno400x20.movimentos[1].fornecedor.nome, "Alliance Healthcare")
 
 
 def test_devolve_cliente():
     farmacia_dramce = Farmacia(nome="Farmácia Dramce", obtem_tempo_atual=lambda: datetime(2024, 1, 1, 10, 0, 0))
-    farmacia_dramce.cria_variante(
+    farmacia_dramce.cria_medicamento(
         codigo=2345678,
         nome="Ibuprofeno",
         tamanho=20,
@@ -144,14 +144,14 @@ def test_devolve_cliente():
 
     farmacia_dramce.devolve_venda_cliente(codigo=2345678, quantidade=1, cliente=Cliente("Maria Alice Ferreira", 58))
 
-    ibuprofeno400x20 = farmacia_dramce.obtem_variante(2345678)
+    ibuprofeno400x20 = farmacia_dramce.obtem_medicamento(2345678)
     check(ibuprofeno400x20.stock_atual, 101)
     check(ibuprofeno400x20.movimentos[1].cliente.nome, "Maria Alice Ferreira")
 
 
 def test_alerta():
     farmacia_dramce = Farmacia(nome="Farmácia Dramce", obtem_tempo_atual=lambda: datetime(2024, 1, 1, 10, 0, 0))
-    farmacia_dramce.cria_variante(
+    farmacia_dramce.cria_medicamento(
         codigo=2345678,
         nome="Ibuprofeno",
         tamanho=20,
@@ -164,13 +164,13 @@ def test_alerta():
         codigo=2345678, quantidade=45, fornecedor=Fornecedor("Alliance Healthcare", 200)
     )
 
-    ibuprofeno400x20 = farmacia_dramce.obtem_variante(2345678)
+    ibuprofeno400x20 = farmacia_dramce.obtem_medicamento(2345678)
     check(ibuprofeno400x20.stock_atual, 55)
     check(farmacia_dramce.obtem_alertas()[0].codigo, 2345678)
     check(ibuprofeno400x20.em_alerta(), True)
 
 
-test_criar_variante()
+test_criar_medicamento()
 test_stock_minimo()
 test_venda()
 test_receciona_stock()

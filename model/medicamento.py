@@ -1,8 +1,8 @@
 from model.movimento import Movimento, Ajuste, Entrada, Saida
 
 
-class Variante:
-    def __init__(self, codigo: int, nome:str,dose_mg: int, tamanho: int):
+class Medicamento:
+    def __init__(self, codigo: int, nome:str, dose_mg: int, tamanho: int):
         if codigo <= 0:
             raise CodigoInvalido("código deve ser positivo")
         if dose_mg <= 0:
@@ -46,7 +46,7 @@ class Stock:
     def em_alerta(self):
         return self.stock_atual <= self.stock_minimo
 
-class VarianteStock(Variante, Stock):
+class MedicamentoStock(Medicamento, Stock):
     def __init__(
         self,
         codigo: int,
@@ -56,8 +56,10 @@ class VarianteStock(Variante, Stock):
         stock_atual: int = 0,
         stock_minimo: int = 0,
     ):
-        Variante.__init__(
-            self, codigo=codigo, nome=nome,dose_mg=dose_mg, tamanho=tamanho
+        Medicamento.__init__(
+            self, codigo=codigo,
+            nome=nome,dose_mg=dose_mg,
+            tamanho=tamanho
         )
         Stock.__init__(
             self,
@@ -67,7 +69,7 @@ class VarianteStock(Variante, Stock):
 
 
 class CodigoInvalido(ValueError):
-    """Código de variante deve ser positivo."""
+    """Código de medicamento deve ser positivo."""
 
 
 class DoseInvalida(ValueError):

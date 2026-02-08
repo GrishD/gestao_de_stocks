@@ -3,7 +3,7 @@ from datetime import datetime
 from model.cliente import Cliente
 from model.fornecedor import Fornecedor
 from model.medicamento import (
-    VarianteStock, StockInicialNegativo,
+    MedicamentoStock, StockInicialNegativo,
 )
 from model.movimento import (
     Venda,
@@ -17,7 +17,7 @@ from model.movimento import (
 
 def test_criacao_stock_negativo():
     try:
-        VarianteStock(
+        MedicamentoStock(
             codigo=111,
             dose_mg=500,
             nome= "Aspirina",
@@ -30,7 +30,7 @@ def test_criacao_stock_negativo():
 
 
 def test_saida_com_quantidade_invalida():
-    variante = VarianteStock(
+    medicamento = MedicamentoStock(
         codigo=444,
         dose_mg=500,
         nome= "Aspirina",
@@ -39,17 +39,17 @@ def test_saida_com_quantidade_invalida():
     )
     for descricao, valor in [("nula", 0), ("negativa", -3)]:
         try:
-            variante.dar_saida(Venda(valor=valor, cliente=Cliente("ToZé", 2), data=datetime(2024, 1, 1, 10, 0, 0)))
+            medicamento.dar_saida(Venda(valor=valor, cliente=Cliente("ToZé", 2), data=datetime(2024, 1, 1, 10, 0, 0)))
             raise AssertionError(f"quantidade de saida {descricao} deveria falhar")
         except SaidaNegativa:
             pass
 
-    assert variante.stock_atual == 5
-    assert variante.movimentos == []
+    assert medicamento.stock_atual == 5
+    assert medicamento.movimentos == []
 
 
 def test_entrada_com_quantidade_invalida():
-    variante = VarianteStock(
+    medicamento = MedicamentoStock(
         codigo=555,
         dose_mg=500,
         nome= "Aspirina",
@@ -57,19 +57,19 @@ def test_entrada_com_quantidade_invalida():
     )
     for descricao, valor in [("negativa", -10), ("zero", 0)]:
         try:
-            variante.dar_entrada(
+            medicamento.dar_entrada(
                 Compra(valor=valor, data=datetime(2024, 1, 1, 10, 0, 0), fornecedor=Fornecedor("Plural", 1))
             )
             raise AssertionError(f"entrada {descricao} deveria falhar")
         except EntradaNegativa:
             pass
 
-    assert variante.stock_atual == 0
-    assert variante.movimentos == []
+    assert medicamento.stock_atual == 0
+    assert medicamento.movimentos == []
 
 
 def test_ajuste_negativo():
-    variante = VarianteStock(
+    medicamento = MedicamentoStock(
         codigo=666,
         dose_mg=500,
         nome= "Aspirina",
@@ -78,12 +78,12 @@ def test_ajuste_negativo():
     )
 
     try:
-        variante.ajustar(Ajuste(data=datetime(2024, 1, 1, 10, 0, 0), valor=-5, motivo="inventario"))
+        medicamento.ajustar(Ajuste(data=datetime(2024, 1, 1, 10, 0, 0), valor=-5, motivo="inventario"))
         raise AssertionError("ajuste para stock negativo deveria falhar")
     except AjusteNegativo:
         pass
-    assert variante.stock_atual == 5
-    assert variante.movimentos == []
+    assert medicamento.stock_atual == 5
+    assert medicamento.movimentos == []
 
 
 test_criacao_stock_negativo()
