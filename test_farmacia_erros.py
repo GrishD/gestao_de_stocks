@@ -68,8 +68,34 @@ def test_ajustar_stock_medicamento_inexistente():
     except MedicamentoInexistente:
         pass
 
+def test_devolver_stock_medicamento_inexistente():
+    farmacia_dramce = Farmacia(nome="Farmácia Dramce", obtem_tempo_atual=lambda: datetime(2024, 1, 1, 10, 0, 0))
+    try:
+        farmacia_dramce.devolve_stock_fornecedor(
+            codigo=123,
+            quantidade=5,
+            codigo_fornecedor= 5,
+        )
+        raise AssertionError("Medicamento inexistente")
+    except MedicamentoInexistente:
+        pass
+
+def test_devolver_venda_medicamento_inexistente():
+    farmacia_dramce = Farmacia(nome="Farmácia Dramce", obtem_tempo_atual=lambda: datetime(2024, 1, 1, 10, 0, 0))
+    try:
+        farmacia_dramce.devolve_venda_cliente(
+            codigo=123,
+            quantidade=5,
+            codigo_cliente=4,
+        )
+        raise AssertionError("Medicamento inexistente")
+    except MedicamentoInexistente:
+        pass
+
 test_criar_medicamento_codigo_duplicado()
 test_vender_medicamento_inexistente()
 test_rececionar_medicamento_inexistente()
 test_ajustar_stock_medicamento_inexistente()
+test_devolver_stock_medicamento_inexistente()
+test_devolver_venda_medicamento_inexistente()
 print("✅")
