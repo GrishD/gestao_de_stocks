@@ -11,6 +11,7 @@ def _mostrar_menu() -> None:
     print("5. Ajustar medicamento")
     print("6. Devolver medicamento ao fornecedor")
     print("7. Devolver venda do cliente")
+    print("8. Listar alertas dos medicamentos")
     print("X. Sair")
 
 
@@ -96,6 +97,16 @@ def main() -> None:
             farmacia_dramce.devolve_venda_cliente(codigo= codigo_med, quantidade=quantidade, codigo_cliente=codigo_cliente)
 
             print("Venda devolvida com sucesso")
+
+        elif escolha == '8':
+
+            alertas = farmacia_dramce.obtem_alertas()
+            if not alertas:
+                print("Sem alertas.")
+            else:
+                print("Medicamentos em alerta:")
+                for med in alertas:
+                    print(f"- {med.codigo} | {med.nome} | stock {med.stock_atual} | minimo {med.stock_minimo}")
 
         elif escolha == 'X':
             print("A sair...")
