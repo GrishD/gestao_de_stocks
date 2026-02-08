@@ -47,5 +47,5 @@ class GestaoMedicamento:
 class CodigoDuplicado(Exception):
     """Código de medicamento já existente na farmácia."""
 
-class CodigoInexistente(Exception):
+class MedicamentoInexistente(Exception):
     """Código de medicamento não existe na farmácia."""

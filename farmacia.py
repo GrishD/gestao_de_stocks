@@ -1,7 +1,7 @@
 from datetime import datetime
 from typing import Callable
 
-from gestao_medicamentos import GestaoMedicamento, CodigoInexistente
+from gestao_medicamentos import GestaoMedicamento, MedicamentoInexistente
 from model.movimento import Compra, Venda, Ajuste, DevFornecedor, DevCliente
 
 class Farmacia(GestaoMedicamento):
@@ -13,13 +13,14 @@ class Farmacia(GestaoMedicamento):
     def vende_stock(self, codigo: int, quantidade: int, codigo_cliente: int):
         med = self.obtem_medicamento(codigo)
         if med is None:
-            raise CodigoInexistente(f"código {codigo} não existe")
+            raise MedicamentoInexistente(f"código {codigo} não existe")
         med.dar_saida(Venda(data=self.obtem_tempo_atual(), valor=quantidade, codigo_cliente=codigo_cliente))
 
     def receciona_stock(self, codigo: int, quantidade: int, codigo_fornecedor: int):
         med = self.obtem_medicamento(codigo)
-        if med:
-            med.dar_entrada(Compra(data=self.obtem_tempo_atual(), valor=quantidade, codigo_fornecedor= codigo_fornecedor))
+        if med is None:
+            raise MedicamentoInexistente(f"código {codigo} não existe")
+        med.dar_entrada(Compra(data=self.obtem_tempo_atual(), valor=quantidade, codigo_fornecedor= codigo_fornecedor))
 
     def ajusta_stock(self, codigo: int, quantidade: int, motivo: str):
         med = self.obtem_medicamento(codigo)

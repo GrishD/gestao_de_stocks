@@ -2,7 +2,7 @@ from datetime import datetime
 
 from farmacia import Farmacia
 from gestao_medicamentos import CodigoDuplicado
-from gestao_medicamentos import CodigoInexistente
+from gestao_medicamentos import MedicamentoInexistente
 
 
 def test_criar_medicamento_codigo_duplicado():
@@ -41,10 +41,23 @@ def test_vender_medicamento_inexistente():
             codigo_cliente=4,
         )
         raise AssertionError("Medicamento inexistente")
-    except CodigoInexistente:
+    except MedicamentoInexistente:
+        pass
+
+def test_rececionar_medicamento_inexistente():
+    farmacia_dramce = Farmacia(nome="Farmácia Dramce", obtem_tempo_atual=lambda: datetime(2024, 1, 1, 10, 0, 0))
+    try:
+        farmacia_dramce.receciona_stock(
+            codigo=123,
+            quantidade=5,
+            codigo_fornecedor=30,
+        )
+        raise AssertionError("Medicamento inexistente")
+    except MedicamentoInexistente:
         pass
 
 
 test_criar_medicamento_codigo_duplicado()
 test_vender_medicamento_inexistente()
+test_rececionar_medicamento_inexistente()
 print("✅")
