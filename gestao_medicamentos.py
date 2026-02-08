@@ -41,6 +41,7 @@ class GestaoMedicamento:
         for medicamento in self.medicamentos:
             if medicamento.codigo == codigo:
                 return medicamento
+        return None
 
 
 class CodigoDuplicado(Exception):

@@ -8,40 +8,6 @@ def _mostrar_menu() -> None:
     print("X. Sair")
 
 
-def main() -> None:
-    farmacia_dramce = Farmacia(nome="Farmácia Dramce")
-    while True:
-        _mostrar_menu()
-        escolha = _ler_int("Opção: ")
-        if escolha =='1':
-            codigo= _ler_int(" Introduza o código do medicamento: ")
-            nome= input(" Introduza o nome do medicamento: ")
-            classe= input(" Introduza o classe: ")
-            farmacia_dramce.cria_medicamento(codigo, nome, classe)
-            break
-        if escolha == 2:
-            for med in farmacia_dramce.medicamentos:
-                print(med)
-            break
-        if escolha == 3:
-            codigo_med = _ler_int("Introduza o código do medicamento: ")
-            tamanho = _ler_int("Introduza o tamanho: ")
-            dose = _ler_int("Introduza a dose: ")
-            stock_inicial = _ler_int("Introduza o stock inicial: ")
-            stock_minimo = _ler_int("Introduza o stock minimo: ")
-            #tratamento erro caso nao se encontre codigo medicamento
-            break
-        if escolha == 'X':
-            print("A sair...")
-            break
-        print("Opção inválida.")
-
-
-
-if __name__ == "__main__":
-    main()
-
-
 def _ler_int(msg: str) -> int:
     while True:
         try:
@@ -55,3 +21,33 @@ def _ler_char(msg: str) -> str:
             return str(input(msg).strip())
         except ValueError:
             print("Entrada invalida. Tente novamente.")
+
+
+def main() -> None:
+    farmacia_dramce = Farmacia(nome="Farmácia Dramce")
+    while True:
+        _mostrar_menu()
+        escolha = _ler_char("Opção: ")
+        if escolha =='1':
+            codigo= _ler_int(" Introduza o código do medicamento: ")
+            nome= input(" Introduza o nome do medicamento: ")
+            dose = _ler_int(" Introduza a dose: ")
+            tamanho = _ler_int(" Introduza o tamanho: ")
+            stock_inicial = _ler_int(" Introduza o stock inicial: ")
+            stock_minimo = _ler_int(" Introduza o stock minimo: ")
+            farmacia_dramce.cria_medicamento(codigo, nome, dose, tamanho, stock_inicial, stock_minimo)
+
+        elif escolha == '2':
+            for med in farmacia_dramce.medicamentos:
+                print(med.codigo, med.nome, med.dose_mg)
+
+        elif escolha == 'X':
+            print("A sair...")
+        else:
+            print("Opção inválida.")
+
+
+
+if __name__ == "__main__":
+    main()
+
