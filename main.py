@@ -9,6 +9,8 @@ def _mostrar_menu() -> None:
     print("3. Rececionar medicamento do fornecedor")
     print("4. Vender medicamento")
     print("5. Ajustar medicamento")
+    print("6. Devolver medicamento ao fornecedor")
+    print("7. Devolver venda do cliente")
     print("X. Sair")
 
 
@@ -64,20 +66,36 @@ def main() -> None:
             print("Medicamento rececionado com sucesso")
 
         elif escolha == '4':
-            codigo_med = _ler_int("Introduza o código do medicamento ")
-            quantidade = _ler_int("Introduza a quantidade: ")
-            codigo_cliente = _ler_int("Introduza o código do cliente: ")
+            codigo_med = _ler_int(" Introduza o código do medicamento ")
+            quantidade = _ler_int(" Introduza a quantidade: ")
+            codigo_cliente = _ler_int(" Introduza o código do cliente: ")
             farmacia_dramce.vende_stock(codigo=codigo_med, quantidade=quantidade, codigo_cliente=codigo_cliente)
 
             print("Venda registada com sucesso")
 
         elif escolha == '5':
-            codigo_med = _ler_int("Introduza o código do medicamento ")
-            quantidade = _ler_int("Introduza a quantidade de ajuste: ")
-            motivo = _ler_str("Introduza o motivo: ")
+            codigo_med = _ler_int(" Introduza o código do medicamento ")
+            quantidade = _ler_int(" Introduza a quantidade de ajuste: ")
+            motivo = _ler_str(" Introduza o motivo: ")
             farmacia_dramce.ajusta_stock(codigo=codigo_med, quantidade=quantidade, motivo=motivo)
 
             print(f"Ajuste de stock do medicamento {codigo_med} para {quantidade}")
+
+        elif escolha == '6':
+            codigo_med = _ler_int(" Introduza o código do medicamento ")
+            quantidade = _ler_int(" Introduza a quantidade a devolver: ")
+            codigo_fornecedor = _ler_int(" Introduza o código do fornecedor: ")
+            farmacia_dramce.devolve_stock_fornecedor(codigo=codigo_med, quantidade=quantidade, codigo_fornecedor=codigo_fornecedor)
+
+            print("Medicamento devolvido ao fornecedor")
+
+        elif escolha == '7':
+            codigo_med = _ler_int(" Introduza o código do medicamento ")
+            quantidade = _ler_int(" Introduza a quantidade a devolver do cliente: ")
+            codigo_cliente = _ler_int(" Introduza o código do cliente: ")
+            farmacia_dramce.devolve_venda_cliente(codigo= codigo_med, quantidade=quantidade, codigo_cliente=codigo_cliente)
+
+            print("Venda devolvida com sucesso")
 
         elif escolha == 'X':
             print("A sair...")
