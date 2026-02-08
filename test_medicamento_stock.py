@@ -1,7 +1,6 @@
 from datetime import datetime
 
 
-from model.fornecedor import Fornecedor
 from model.medicamento import MedicamentoStock
 from model.movimento import Ajuste, Venda, DevFornecedor, Compra, DevCliente, Saida
 
@@ -71,12 +70,12 @@ def test_dev_fornecedor():
     )
 
     medicamento.dar_saida(
-        DevFornecedor(valor=2, fornecedor=Fornecedor("plural", 345), data=datetime(2024, 1, 1, 10, 0, 0))
+        DevFornecedor(valor=2, codigo_fornecedor= 345, data=datetime(2024, 1, 1, 10, 0, 0))
     )
 
     assert medicamento.stock_atual == 38
     assert medicamento.em_alerta() is True
-    assert medicamento.movimentos[0].fornecedor.nome == "plural"
+    assert medicamento.movimentos[0].codigo_fornecedor == 345
 
 
 def test_venda_com_alerta():
@@ -106,7 +105,7 @@ def test_compra():
         stock_minimo=35,
     )
 
-    medicamento.dar_entrada(Compra(valor=10, fornecedor=Fornecedor("plural", 345), data=datetime(2024, 1, 1, 10, 0, 0)))
+    medicamento.dar_entrada(Compra(valor=10, codigo_fornecedor=345, data=datetime(2024, 1, 1, 10, 0, 0)))
 
     assert medicamento.stock_atual == 50
     assert medicamento.em_alerta() is False
@@ -135,12 +134,9 @@ def test_entrada_dev_cliente():
     assert medicamento.movimentos[0].codigo_cliente == 3
 
 
-# este teste prova que usar uma subclasse é possível e passa na mesa (LSP)
+# este teste prova que usar uma subclasse é possível e passa na mesma (LSP)
 def test_compra_lsp():
     class SubTipoCompra(Compra):
-        pass
-
-    class SubTipoFornecedor(Fornecedor):
         pass
 
     medicamento = MedicamentoStock(
@@ -153,7 +149,7 @@ def test_compra_lsp():
     )
 
     medicamento.dar_entrada(
-        SubTipoCompra(valor=10, fornecedor=SubTipoFornecedor("plural", 345), data=datetime(2024, 1, 1, 10, 0, 0))
+        SubTipoCompra(valor=10, codigo_fornecedor= 345, data=datetime(2024, 1, 1, 10, 0, 0))
     )
 
     assert medicamento.stock_atual == 50

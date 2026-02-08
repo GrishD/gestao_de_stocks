@@ -1,7 +1,7 @@
 from datetime import datetime
 
 from farmacia import Farmacia
-from model.fornecedor import Fornecedor
+
 
 
 def check(valor_atual, esperado, msg=""):
@@ -83,11 +83,11 @@ def test_receciona_stock():
         stock_minimo=60
     )
 
-    farmacia_dramce.receciona_stock(codigo=2345678, quantidade=30, fornecedor=Fornecedor("Plural", 345))
+    farmacia_dramce.receciona_stock(codigo=2345678, quantidade=30, codigo_fornecedor= 345)
 
     ibuprofeno400x20 = farmacia_dramce.obtem_medicamento(2345678)
+    check(ibuprofeno400x20.movimentos[1].codigo_fornecedor, 345)
     check(ibuprofeno400x20.stock_atual, 100)
-    check(ibuprofeno400x20.movimentos[1].fornecedor.nome, "Plural")
 
 
 def test_ajusta_stock():
@@ -122,12 +122,12 @@ def test_devolve_fornecedor():
     )
 
     farmacia_dramce.devolve_stock_fornecedor(
-        codigo=2345678, quantidade=3, fornecedor=Fornecedor("Alliance Healthcare", 200)
-    )
+        codigo=2345678, quantidade=3, codigo_fornecedor= 200)
+
 
     ibuprofeno400x20 = farmacia_dramce.obtem_medicamento(2345678)
     check(ibuprofeno400x20.stock_atual, 97)
-    check(ibuprofeno400x20.movimentos[1].fornecedor.nome, "Alliance Healthcare")
+    check(ibuprofeno400x20.movimentos[1].codigo_fornecedor, 200)
 
 
 def test_devolve_cliente():
@@ -160,8 +160,8 @@ def test_alerta():
     )
 
     farmacia_dramce.devolve_stock_fornecedor(
-        codigo=2345678, quantidade=45, fornecedor=Fornecedor("Alliance Healthcare", 200)
-    )
+        codigo=2345678, quantidade=45, codigo_fornecedor= 200)
+
 
     ibuprofeno400x20 = farmacia_dramce.obtem_medicamento(2345678)
     check(ibuprofeno400x20.stock_atual, 55)

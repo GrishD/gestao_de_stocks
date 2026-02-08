@@ -3,9 +3,6 @@ from abc import ABC
 from dataclasses import dataclass
 from datetime import datetime
 
-from model.fornecedor import Fornecedor
-
-
 @dataclass
 # entradas/saidas delta de unidades, no ajuste: valor absoluto
 # ABC identificada na AF5.1 para descrição
@@ -32,7 +29,7 @@ class EntradaNegativa(Exception):
 
 @dataclass
 class Compra(Entrada):
-    fornecedor: Fornecedor
+    codigo_fornecedor: int
 
     def descricao(self):
         return "Compra Fornecedor"
@@ -68,7 +65,7 @@ class Venda(Saida):
 
 @dataclass
 class DevFornecedor(Saida):
-    fornecedor: Fornecedor
+    codigo_fornecedor: int
 
     def descricao(self):
         return "Devolução Fornecedor"

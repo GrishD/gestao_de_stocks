@@ -1,6 +1,5 @@
 from datetime import datetime
 
-from model.fornecedor import Fornecedor
 from model.medicamento import (
     MedicamentoStock, StockInicialNegativo,
 )
@@ -57,7 +56,7 @@ def test_entrada_com_quantidade_invalida():
     for descricao, valor in [("negativa", -10), ("zero", 0)]:
         try:
             medicamento.dar_entrada(
-                Compra(valor=valor, data=datetime(2024, 1, 1, 10, 0, 0), fornecedor=Fornecedor("Plural", 1))
+                Compra(valor=valor, data=datetime(2024, 1, 1, 10, 0, 0), codigo_fornecedor=1)
             )
             raise AssertionError(f"entrada {descricao} deveria falhar")
         except EntradaNegativa:
