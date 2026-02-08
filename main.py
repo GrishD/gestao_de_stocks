@@ -39,6 +39,7 @@ def _ler_str(msg: str) -> str:
 
 def main() -> None:
     farmacia_dramce = Farmacia(nome="Farmácia Dramce")
+    # TODO ler csv
     while True:
         _mostrar_menu()
         escolha = _ler_char("Opção: ")
@@ -108,7 +109,27 @@ def main() -> None:
                 for med in alertas:
                     print(f"- {med.codigo} | {med.nome} | stock {med.stock_atual} | minimo {med.stock_minimo}")
 
+
         elif escolha == 'X':
+            import pandas as pd
+            linhas = []
+            for med in farmacia_dramce.medicamentos:
+                for mov in med.movimentos:
+                    linhas.append({
+                        "codigo_medicamento": med.codigo,
+                        "nome": med.nome,
+                        "tipo": mov.__class__.__name__,
+                        "valor": mov.valor,
+                        "data": mov.data,
+                        "descricao": mov.descricao(),
+                        "codigo_cliente": getattr(mov, "codigo_cliente", ""),
+                        "codigo_fornecedor": getattr(mov, "codigo_fornecedor", ""),
+                        "motivo": getattr(mov, "motivo", ""),
+                    })
+            df = pd.DataFrame(linhas)
+            caminho = _ler_str(" movimentos.csv ")
+            df.to_csv(caminho, index=False)
+            print(f"Movimentos exportados para {caminho}")
             print("A sair...")
         else:
             print(f"Opção inválida: {escolha}")
