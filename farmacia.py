@@ -1,7 +1,7 @@
 from datetime import datetime
 from typing import Callable
 
-from gestao_medicamentos import GestaoMedicamento
+from gestao_medicamentos import GestaoMedicamento, CodigoInexistente
 from model.movimento import Compra, Venda, Ajuste, DevFornecedor, DevCliente
 
 class Farmacia(GestaoMedicamento):
@@ -11,36 +11,37 @@ class Farmacia(GestaoMedicamento):
         self.nome = nome
 
     def vende_stock(self, codigo: int, quantidade: int, codigo_cliente: int):
-        v = self.obtem_medicamento(codigo)
-        if v:
-            v.dar_saida(Venda(data=self.obtem_tempo_atual(), valor=quantidade, codigo_cliente=codigo_cliente))
+        med = self.obtem_medicamento(codigo)
+        if med is None:
+            raise CodigoInexistente(f"código {codigo} não existe")
+        med.dar_saida(Venda(data=self.obtem_tempo_atual(), valor=quantidade, codigo_cliente=codigo_cliente))
 
     def receciona_stock(self, codigo: int, quantidade: int, codigo_fornecedor: int):
-        v = self.obtem_medicamento(codigo)
-        if v:
-            v.dar_entrada(Compra(data=self.obtem_tempo_atual(), valor=quantidade, codigo_fornecedor= codigo_fornecedor))
+        med = self.obtem_medicamento(codigo)
+        if med:
+            med.dar_entrada(Compra(data=self.obtem_tempo_atual(), valor=quantidade, codigo_fornecedor= codigo_fornecedor))
 
     def ajusta_stock(self, codigo: int, quantidade: int, motivo: str):
-        v = self.obtem_medicamento(codigo)
-        if v:
-            v.ajustar(Ajuste(data=self.obtem_tempo_atual(), valor=quantidade, motivo=motivo))
+        med = self.obtem_medicamento(codigo)
+        if med:
+            med.ajustar(Ajuste(data=self.obtem_tempo_atual(), valor=quantidade, motivo=motivo))
 
     def devolve_stock_fornecedor(self, codigo: int, quantidade: int, codigo_fornecedor: int):
-        v = self.obtem_medicamento(codigo)
-        if v:
-            v.dar_saida(DevFornecedor(data=self.obtem_tempo_atual(), valor=quantidade, codigo_fornecedor= codigo_fornecedor))
+        med = self.obtem_medicamento(codigo)
+        if med:
+            med.dar_saida(DevFornecedor(data=self.obtem_tempo_atual(), valor=quantidade, codigo_fornecedor= codigo_fornecedor))
 
     def devolve_venda_cliente(self, codigo: int, quantidade: int, codigo_cliente: int):
-        v = self.obtem_medicamento(codigo)
-        if v:
-            v.dar_entrada(DevCliente(data=self.obtem_tempo_atual(), valor=quantidade, codigo_cliente=codigo_cliente))
+        med = self.obtem_medicamento(codigo)
+        if med:
+            med.dar_entrada(DevCliente(data=self.obtem_tempo_atual(), valor=quantidade, codigo_cliente=codigo_cliente))
 
     # retorna apenas medicamentos em alerta (filtro)
     def obtem_alertas(self):
         alertas = []
-        for v in self.medicamentos:
-            if v.em_alerta():
-                alertas.append(v)
+        for med in self.medicamentos:
+            if med.em_alerta():
+                alertas.append(med)
         return alertas
 
 
