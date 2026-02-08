@@ -35,17 +35,6 @@ def _ler_char(msg: str) -> str:
         except ValueError:
             print("Entrada invalida. Tente novamente.")
 
-def _ler_str(msg: str) -> str:
-    while True:
-        try:
-            return str(input(msg).strip())
-        except ValueError:
-            print("Entrada invalida. Tente novamente.")
-
-
-def _parse_data(valor: str) -> datetime:
-    return datetime.fromisoformat(valor)
-
 
 def _carregar_movimentos(farmacia: Farmacia, caminho: str) -> None:
     if not os.path.exists(caminho):
@@ -71,7 +60,7 @@ def _carregar_movimentos(farmacia: Farmacia, caminho: str) -> None:
                         med.movimentos = []
                 tipo = row["tipo"]
                 valor = int(row["valor"])
-                data = _parse_data(row["data"])
+                data = datetime.fromisoformat(row["data"])
                 if tipo == "Compra":
                     med.dar_entrada(Compra(data=data, valor=valor, codigo_fornecedor=int(row["codigo_fornecedor"])))
                 elif tipo == "Venda":
@@ -79,7 +68,8 @@ def _carregar_movimentos(farmacia: Farmacia, caminho: str) -> None:
                 elif tipo == "Ajuste":
                     med.ajustar(Ajuste(data=data, valor=valor, motivo=row["motivo"]))
                 elif tipo == "DevFornecedor":
-                    med.dar_saida(DevFornecedor(data=data, valor=valor, codigo_fornecedor=int(row["codigo_fornecedor"])))
+                    med.dar_saida(
+                        DevFornecedor(data=data, valor=valor, codigo_fornecedor=int(row["codigo_fornecedor"])))
                 elif tipo == "DevCliente":
                     med.dar_entrada(DevCliente(data=data, valor=valor, codigo_cliente=int(row["codigo_cliente"])))
                 else:
@@ -144,7 +134,8 @@ def main() -> None:
             stock_inicial = _ler_int(" Introduza o stock inicial: ")
             stock_minimo = _ler_int(" Introduza o stock minimo: ")
             try:
-                farmacia_dramce.cria_medicamento(codigo=codigo, nome=nome, dose_mg=dose, tamanho=tamanho, stock_inicial=stock_inicial, stock_minimo=stock_minimo)
+                farmacia_dramce.cria_medicamento(codigo=codigo, nome=nome, dose_mg=dose, tamanho=tamanho,
+                                                 stock_inicial=stock_inicial, stock_minimo=stock_minimo)
             except CodigoDuplicado as e:
                 print(e)
 
@@ -156,8 +147,9 @@ def main() -> None:
             codigo_fornecedor = _ler_int(" Introduza o código do fornecedor: ")
             codigo_med = _ler_int(" Introduza o código do medicamento: ")
             quantidade_recebida = _ler_int(" Introduza o quantidade a rececionar ")
-            farmacia_dramce.receciona_stock(codigo_fornecedor=codigo_fornecedor, codigo=codigo_med, quantidade=quantidade_recebida)
-
+            farmacia_dramce.receciona_stock(
+                codigo_fornecedor=codigo_fornecedor, codigo=codigo_med, quantidade=quantidade_recebida
+            )
             print("Medicamento rececionado com sucesso")
 
         elif escolha == '4':
@@ -171,7 +163,7 @@ def main() -> None:
         elif escolha == '5':
             codigo_med = _ler_int(" Introduza o código do medicamento ")
             quantidade = _ler_int(" Introduza a quantidade de ajuste: ")
-            motivo = _ler_str(" Introduza o motivo: ")
+            motivo = input(" Introduza o motivo: ").strip()
             farmacia_dramce.ajusta_stock(codigo=codigo_med, quantidade=quantidade, motivo=motivo)
 
             print(f"Ajuste de stock do medicamento {codigo_med} para {quantidade}")
@@ -180,20 +172,21 @@ def main() -> None:
             codigo_med = _ler_int(" Introduza o código do medicamento ")
             quantidade = _ler_int(" Introduza a quantidade a devolver: ")
             codigo_fornecedor = _ler_int(" Introduza o código do fornecedor: ")
-            farmacia_dramce.devolve_stock_fornecedor(codigo=codigo_med, quantidade=quantidade, codigo_fornecedor=codigo_fornecedor)
-
+            farmacia_dramce.devolve_stock_fornecedor(
+                codigo=codigo_med, quantidade=quantidade, codigo_fornecedor=codigo_fornecedor
+            )
             print("Medicamento devolvido ao fornecedor")
 
         elif escolha == '7':
             codigo_med = _ler_int(" Introduza o código do medicamento ")
             quantidade = _ler_int(" Introduza a quantidade a devolver do cliente: ")
             codigo_cliente = _ler_int(" Introduza o código do cliente: ")
-            farmacia_dramce.devolve_venda_cliente(codigo= codigo_med, quantidade=quantidade, codigo_cliente=codigo_cliente)
-
+            farmacia_dramce.devolve_venda_cliente(
+                codigo=codigo_med, quantidade=quantidade, codigo_cliente=codigo_cliente
+            )
             print("Venda devolvida com sucesso")
 
         elif escolha == '8':
-
             alertas = farmacia_dramce.obtem_alertas()
             if not alertas:
                 print("Sem alertas.")
@@ -206,6 +199,7 @@ def main() -> None:
             _guardar_movimentos(farmacia_dramce, "movimentos.csv")
             print("Movimentos exportados para movimentos.csv")
             print("A sair...")
+            break
         else:
             print(f"Opção inválida: {escolha}")
 

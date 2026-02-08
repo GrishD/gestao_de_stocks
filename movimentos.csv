@@ -1,0 +1,3 @@
+codigo_medicamento,nome,dose_mg,tamanho,stock_minimo,tipo,valor,data,descricao,codigo_cliente,codigo_fornecedor,motivo
+1234567,Paracetamol,1000,18,2,Ajuste,5,2026-02-08 23:48:09.340681,Ajuste: Entrada inicial,,,Entrada inicial
+1234567,Paracetamol,1000,18,2,Compra,10,2026-02-08 23:48:36.812357,Compra Fornecedor,,12,
