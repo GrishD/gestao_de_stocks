@@ -42,7 +42,7 @@ def main() -> None:
     # TODO ler csv
     while True:
         _mostrar_menu()
-        escolha = _ler_char("Opção: ")
+        escolha = _ler_char("Opção: ").upper()
         if escolha == '1':
             codigo = _ler_int(" Introduza o código do medicamento: ")
             nome = input(" Introduza o nome do medicamento: ")
@@ -127,7 +127,7 @@ def main() -> None:
                         "motivo": getattr(mov, "motivo", ""),
                     })
             df = pd.DataFrame(linhas)
-            caminho = _ler_str(" movimentos.csv ")
+            caminho = _ler_str(" Guardado em 'movimentos.csv' ")
             df.to_csv(caminho, index=False)
             print(f"Movimentos exportados para {caminho}")
             print("A sair...")
