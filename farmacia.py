@@ -1,16 +1,15 @@
 from datetime import datetime
 from typing import Callable
 
-from cliente import Cliente
-from fornecedor import Fornecedor
+from model.cliente import Cliente
+from model.fornecedor import Fornecedor
 from gestao_variantes import GestaoVariantes
-from movimento import Compra, Venda, Ajuste, DevFornecedor, DevCliente
-from gestao_medicamento import GestaoMedicamento
+from model.movimento import Compra, Venda, Ajuste, DevFornecedor, DevCliente
 
-class Farmacia(GestaoVariantes, GestaoMedicamento):
+class Farmacia(GestaoVariantes):
+
     def __init__(self, nome: str, obtem_tempo_atual: Callable[[], datetime] = datetime.now):
         GestaoVariantes.__init__(self, obtem_tempo_atual=obtem_tempo_atual)
-        GestaoMedicamento.__init__(self)
         self.nome = nome
 
     def vende_stock(self, codigo: int, quantidade: int, cliente: Cliente):

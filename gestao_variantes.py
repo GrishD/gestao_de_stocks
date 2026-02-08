@@ -1,8 +1,8 @@
 from datetime import datetime
 from typing import Callable
 
-from medicamento import VarianteStock, Medicamento
-from movimento import Ajuste
+from model.medicamento import VarianteStock
+from model.movimento import Ajuste
 
 
 class GestaoVariantes:
@@ -15,18 +15,18 @@ class GestaoVariantes:
 
     def cria_variante(
             self,
-            medicamento: Medicamento,
             codigo: int,
-            tamanho: int,
+            nome: str,
             dose_mg: int,
+            tamanho: int,
             stock_inicial: int,
             stock_minimo: int
     ):
         if self.obtem_variante(codigo) is not None:
             raise CodigoDuplicado(f"código {codigo} já existe")
         variante = VarianteStock(
-            medicamento=medicamento,
             codigo=codigo,
+            nome=nome,
             tamanho=tamanho,
             dose_mg=dose_mg,
             stock_atual=stock_inicial,

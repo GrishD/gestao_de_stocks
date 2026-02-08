@@ -1,12 +1,11 @@
 from datetime import datetime
 
-from cliente import Cliente
-from fornecedor import Fornecedor
-from medicamento import (
-    VarianteStock,
-    Medicamento, StockInicialNegativo,
+from model.cliente import Cliente
+from model.fornecedor import Fornecedor
+from model.medicamento import (
+    VarianteStock, StockInicialNegativo,
 )
-from movimento import (
+from model.movimento import (
     Venda,
     Ajuste,
     Compra,
@@ -21,7 +20,7 @@ def test_criacao_stock_negativo():
         VarianteStock(
             codigo=111,
             dose_mg=500,
-            medicamento=Medicamento(1234567, "Aspirina", "Analgésicos"),
+            nome= "Aspirina",
             tamanho=20,
             stock_atual=-1,
         )
@@ -34,7 +33,7 @@ def test_saida_com_quantidade_invalida():
     variante = VarianteStock(
         codigo=444,
         dose_mg=500,
-        medicamento=Medicamento(1234567, "Aspirina", "Analgésicos"),
+        nome= "Aspirina",
         tamanho=20,
         stock_atual=5,
     )
@@ -53,7 +52,7 @@ def test_entrada_com_quantidade_invalida():
     variante = VarianteStock(
         codigo=555,
         dose_mg=500,
-        medicamento=Medicamento(1234567, "Aspirina", "Analgésicos"),
+        nome= "Aspirina",
         tamanho=20,
     )
     for descricao, valor in [("negativa", -10), ("zero", 0)]:
@@ -73,7 +72,7 @@ def test_ajuste_negativo():
     variante = VarianteStock(
         codigo=666,
         dose_mg=500,
-        medicamento=Medicamento(1234567,"Aspirina", "Analgésicos"),
+        nome= "Aspirina",
         tamanho=20,
         stock_atual=5,
     )

@@ -1,16 +1,8 @@
-from dataclasses import dataclass
+from model.movimento import Movimento, Ajuste, Entrada, Saida
 
-from movimento import Movimento, Ajuste, Entrada, Saida
-
-
-@dataclass
-class Medicamento:
-    codigo: int
-    nome: str
-    classe: str
 
 class Variante:
-    def __init__(self, codigo: int, dose_mg: int, tamanho: int):
+    def __init__(self, codigo: int, nome:str,dose_mg: int, tamanho: int):
         if codigo <= 0:
             raise CodigoInvalido("código deve ser positivo")
         if dose_mg <= 0:
@@ -18,6 +10,7 @@ class Variante:
         if tamanho <= 0:
             raise TamanhoInvalido("tamanho deve ser positivo")
         self.codigo = codigo
+        self.nome = nome
         self.dose_mg = dose_mg
         self.tamanho = tamanho
 
@@ -26,14 +19,12 @@ class Stock:
     # uso de default_factory para criar uma lista nova por instância e evitar partilha da lista entre objetos
     def __init__(
         self,
-        medicamento: Medicamento,
         stock_atual: int = 0,
         stock_minimo: int = 0,
         movimentos: list[Movimento] | None = None,
     ):
         if stock_atual < 0:
             raise StockInicialNegativo("stock inicial não pode ser negativo")
-        self.medicamento = medicamento
         self.stock_atual = stock_atual
         self.stock_minimo = stock_minimo
         self.movimentos = [] if movimentos is None else movimentos
@@ -59,16 +50,17 @@ class VarianteStock(Variante, Stock):
     def __init__(
         self,
         codigo: int,
+        nome: str,
         dose_mg: int,
         tamanho: int,
-        medicamento: Medicamento,
         stock_atual: int = 0,
         stock_minimo: int = 0,
     ):
-        Variante.__init__(self, codigo=codigo, dose_mg=dose_mg, tamanho=tamanho)
+        Variante.__init__(
+            self, codigo=codigo, nome=nome,dose_mg=dose_mg, tamanho=tamanho
+        )
         Stock.__init__(
             self,
-            medicamento=medicamento,
             stock_atual=stock_atual,
             stock_minimo=stock_minimo,
         )

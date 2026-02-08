@@ -3,8 +3,8 @@ from abc import ABC
 from dataclasses import dataclass
 from datetime import datetime
 
-from cliente import Cliente
-from fornecedor import Fornecedor
+from model.cliente import Cliente
+from model.fornecedor import Fornecedor
 
 
 @dataclass
