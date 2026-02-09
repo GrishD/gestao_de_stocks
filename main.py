@@ -13,8 +13,10 @@ from rich.text import Text
 
 _console = Console()
 
+
 def _erro(msg: str) -> None:
     _console.print(Text(msg, style="bold red"))
+
 
 def _sucesso(msg: str) -> None:
     _console.print(Text(msg, style="bold green"))
@@ -59,25 +61,44 @@ def _mostrar_medicamentos(farmacia: Farmacia) -> None:
         )
     _console.print(tabela)
 
-def _mostrar_movimentos(med:MedicamentoStock) -> None:
+
+def _mostrar_movimentos(med: MedicamentoStock) -> None:
     if not med.movimentos:
         _console.print("Sem movimentos.")
         return
-    tabela = Table(title=f"Movimentos | {med.codigo} - {med.nome}", header_style="bold magenta", show_lines=False)
+    por_mes = {}
+    for mov in med.movimentos:
+        chave = mov.data.strftime("%Y-%m")
+        por_mes[chave] = por_mes.get(chave, 0) + 1
+
+    total_movs = len(med.movimentos)
+
+    tabela = Table(
+        title=f"Movimentos | {med.codigo} - {med.nome}",
+        header_style="bold magenta",
+        show_lines=False,
+        expand=True,
+    )
     tabela.add_column("Data", no_wrap=True)
     tabela.add_column("Tipo", no_wrap=True)
     tabela.add_column("Valor", justify="right", no_wrap=True)
     tabela.add_column("Descrição", overflow="ellipsis", max_width=30)
     tabela.add_column("Cliente", justify="right", no_wrap=True)
     tabela.add_column("Fornecedor", justify="right", no_wrap=True)
+    tabela.add_column("Mov./mês", justify="right", no_wrap=True)
+    tabela.add_column("Tot. movs", justify="right", no_wrap=True)
+
     for mov in sorted(med.movimentos, key=lambda m: m.data):
+        mes = mov.data.strftime("%Y-%m")
         tabela.add_row(
             mov.data.strftime("%Y-%m-%d"),
             mov.__class__.__name__,
             str(mov.valor),
             mov.descricao(),
-            str(getattr(mov, "codigo_cliente", "")),
-            str(getattr(mov, "codigo_fornecedor", "")),
+            str(getattr(mov, "código_cliente", "")),
+            str(getattr(mov, "código_fornecedor", "")),
+            str(por_mes[mes]),
+            str(total_movs),
         )
     _console.print(tabela)
 
@@ -248,7 +269,8 @@ def main() -> None:
             quantidade = _ler_int(" Introduza a quantidade a devolver: ")
             codigo_fornecedor = _ler_int(" Introduza o código do fornecedor: ")
             try:
-                farmacia_dramce.devolve_stock_fornecedor(codigo=codigo_med, quantidade=quantidade, codigo_fornecedor=codigo_fornecedor)
+                farmacia_dramce.devolve_stock_fornecedor(codigo=codigo_med, quantidade=quantidade,
+                                                         codigo_fornecedor=codigo_fornecedor)
                 _sucesso("Medicamento devolvido ao fornecedor")
             except MedicamentoInexistente as e:
                 _erro(f"Medicamento inexistente: {e.codigo}")
@@ -258,7 +280,8 @@ def main() -> None:
             quantidade = _ler_int(" Introduza a quantidade a devolver do cliente: ")
             codigo_cliente = _ler_int(" Introduza o código do cliente: ")
             try:
-                farmacia_dramce.devolve_venda_cliente(codigo=codigo_med, quantidade=quantidade, codigo_cliente=codigo_cliente)
+                farmacia_dramce.devolve_venda_cliente(codigo=codigo_med, quantidade=quantidade,
+                                                      codigo_cliente=codigo_cliente)
                 _sucesso("Venda devolvida com sucesso")
             except MedicamentoInexistente as e:
                 _erro(f"Medicamento inexistente: {e.codigo}")

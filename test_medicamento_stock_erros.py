@@ -18,7 +18,7 @@ def test_criacao_stock_negativo():
         MedicamentoStock(
             codigo=111,
             dose_mg=500,
-            nome= "Aspirina",
+            nome="Aspirina",
             tamanho=20,
             stock_atual=-1,
         )
@@ -31,7 +31,7 @@ def test_saida_com_quantidade_invalida():
     medicamento = MedicamentoStock(
         codigo=444,
         dose_mg=500,
-        nome= "Aspirina",
+        nome="Aspirina",
         tamanho=20,
         stock_atual=5,
     )
@@ -50,7 +50,7 @@ def test_entrada_com_quantidade_invalida():
     medicamento = MedicamentoStock(
         codigo=555,
         dose_mg=500,
-        nome= "Aspirina",
+        nome="Aspirina",
         tamanho=20,
     )
     for descricao, valor in [("negativa", -10), ("zero", 0)]:
@@ -70,7 +70,7 @@ def test_ajuste_negativo():
     medicamento = MedicamentoStock(
         codigo=666,
         dose_mg=500,
-        nome= "Aspirina",
+        nome="Aspirina",
         tamanho=20,
         stock_atual=5,
     )

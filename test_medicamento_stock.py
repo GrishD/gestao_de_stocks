@@ -1,6 +1,4 @@
 from datetime import datetime
-
-
 from model.medicamento import MedicamentoStock
 from model.movimento import Ajuste, Venda, DevFornecedor, Compra, DevCliente, Saida
 
@@ -9,7 +7,7 @@ def test_criar_medicamento():
     medicamento = MedicamentoStock(
         codigo=1234567,
         dose_mg=1000,
-        nome=  "paracetamol",
+        nome="paracetamol",
         tamanho=20,
         stock_atual=40,
     )
@@ -27,7 +25,7 @@ def test_ajuste():
     medicamento = MedicamentoStock(
         codigo=1234567,
         dose_mg=1000,
-        nome=  "paracetamol",
+        nome="paracetamol",
         tamanho=20,
         stock_atual=40,
     )
@@ -45,12 +43,12 @@ def test_venda():
     medicamento = MedicamentoStock(
         codigo=1234567,
         dose_mg=1000,
-        nome= "paracetamol",
+        nome="paracetamol",
         tamanho=20,
         stock_atual=40,
     )
 
-    medicamento.dar_saida(Venda(valor=2, codigo_cliente= 1, data=datetime(2024, 1, 1, 10, 0, 0)))
+    medicamento.dar_saida(Venda(valor=2, codigo_cliente=1, data=datetime(2024, 1, 1, 10, 0, 0)))
 
     assert medicamento.stock_atual == 38
     assert len(medicamento.movimentos) == 1
@@ -63,14 +61,14 @@ def test_dev_fornecedor():
     medicamento = MedicamentoStock(
         codigo=1234567,
         dose_mg=1000,
-        nome=  "paracetamol",
+        nome="paracetamol",
         tamanho=20,
         stock_atual=40,
         stock_minimo=40,
     )
 
     medicamento.dar_saida(
-        DevFornecedor(valor=2, codigo_fornecedor= 345, data=datetime(2024, 1, 1, 10, 0, 0))
+        DevFornecedor(valor=2, codigo_fornecedor=345, data=datetime(2024, 1, 1, 10, 0, 0))
     )
 
     assert medicamento.stock_atual == 38
@@ -82,13 +80,13 @@ def test_venda_com_alerta():
     medicamento = MedicamentoStock(
         codigo=1234567,
         dose_mg=1000,
-        nome=  "paracetamol",
+        nome="paracetamol",
         tamanho=20,
         stock_atual=40,
         stock_minimo=35,
     )
 
-    medicamento.dar_saida(Venda(valor=10, codigo_cliente= 2, data=datetime(2024, 1, 1, 10, 0, 0)))
+    medicamento.dar_saida(Venda(valor=10, codigo_cliente=2, data=datetime(2024, 1, 1, 10, 0, 0)))
 
     assert medicamento.stock_atual == 30
     assert medicamento.em_alerta() is True
@@ -99,7 +97,7 @@ def test_compra():
     medicamento = MedicamentoStock(
         codigo=1234567,
         dose_mg=1000,
-        nome= "paracetamol",
+        nome="paracetamol",
         tamanho=20,
         stock_atual=40,
         stock_minimo=35,
@@ -118,7 +116,7 @@ def test_entrada_dev_cliente():
     medicamento = MedicamentoStock(
         codigo=1234567,
         dose_mg=1000,
-        nome=  "paracetamol",
+        nome="paracetamol",
         tamanho=20,
         stock_atual=40,
         stock_minimo=35,
@@ -142,14 +140,14 @@ def test_compra_lsp():
     medicamento = MedicamentoStock(
         codigo=1234567,
         dose_mg=1000,
-       nome="paracetamol",
+        nome="paracetamol",
         tamanho=20,
         stock_atual=40,
         stock_minimo=35,
     )
 
     medicamento.dar_entrada(
-        SubTipoCompra(valor=10, codigo_fornecedor= 345, data=datetime(2024, 1, 1, 10, 0, 0))
+        SubTipoCompra(valor=10, codigo_fornecedor=345, data=datetime(2024, 1, 1, 10, 0, 0))
     )
 
     assert medicamento.stock_atual == 50
@@ -168,7 +166,7 @@ def test_roubo_ocp():
     medicamento = MedicamentoStock(
         codigo=1234567,
         dose_mg=1000,
-        nome= "paracetamol",
+        nome="paracetamol",
         tamanho=20,
         stock_atual=40,
         stock_minimo=35,

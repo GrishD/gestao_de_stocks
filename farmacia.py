@@ -4,6 +4,7 @@ from typing import Callable
 from gestao_medicamentos import GestaoMedicamento, MedicamentoInexistente
 from model.movimento import Compra, Venda, Ajuste, DevFornecedor, DevCliente
 
+
 class Farmacia(GestaoMedicamento):
 
     def __init__(self, nome: str, obtem_tempo_atual: Callable[[], datetime] = datetime.now):
@@ -20,7 +21,7 @@ class Farmacia(GestaoMedicamento):
         med = self.obtem_medicamento(codigo)
         if med is None:
             raise MedicamentoInexistente(codigo)
-        med.dar_entrada(Compra(data=self.obtem_tempo_atual(), valor=quantidade, codigo_fornecedor= codigo_fornecedor))
+        med.dar_entrada(Compra(data=self.obtem_tempo_atual(), valor=quantidade, codigo_fornecedor=codigo_fornecedor))
 
     def ajusta_stock(self, codigo: int, quantidade: int, motivo: str):
         med = self.obtem_medicamento(codigo)
@@ -32,15 +33,13 @@ class Farmacia(GestaoMedicamento):
         med = self.obtem_medicamento(codigo)
         if med is None:
             raise MedicamentoInexistente(codigo)
-        med.dar_saida(DevFornecedor(data=self.obtem_tempo_atual(), valor=quantidade, codigo_fornecedor= codigo_fornecedor))
+        med.dar_saida(
+            DevFornecedor(data=self.obtem_tempo_atual(), valor=quantidade, codigo_fornecedor=codigo_fornecedor))
 
     def devolve_venda_cliente(self, codigo: int, quantidade: int, codigo_cliente: int):
         med = self.obtem_medicamento(codigo)
         if med is None:
             raise MedicamentoInexistente(codigo)
         med.dar_entrada(DevCliente(data=self.obtem_tempo_atual(), valor=quantidade, codigo_cliente=codigo_cliente))
-
-
-
 
 # TODO: procurar medicamentos stock

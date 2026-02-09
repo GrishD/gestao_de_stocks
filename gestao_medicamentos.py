@@ -58,6 +58,7 @@ class CodigoDuplicado(Exception):
     """Código de medicamento já existente na farmácia."""
     codigo: int
 
+
 @dataclass
 class MedicamentoInexistente(Exception):
     """Código de medicamento não existe na farmácia."""
