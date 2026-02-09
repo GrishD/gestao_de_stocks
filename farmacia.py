@@ -40,13 +40,7 @@ class Farmacia(GestaoMedicamento):
             raise MedicamentoInexistente(codigo)
         med.dar_entrada(DevCliente(data=self.obtem_tempo_atual(), valor=quantidade, codigo_cliente=codigo_cliente))
 
-    # retorna apenas medicamentos em alerta (filtro)
-    def obtem_alertas(self):
-        alertas = []
-        for med in self.medicamentos:
-            if med.em_alerta():
-                alertas.append(med)
-        return alertas
+
 
 
 # TODO: procurar medicamentos stock

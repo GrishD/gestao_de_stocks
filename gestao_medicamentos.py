@@ -44,6 +44,15 @@ class GestaoMedicamento:
                 return medicamento
         return None
 
+        # retorna apenas medicamentos em alerta (filtro)
+
+    def obtem_alertas(self):
+        alertas = []
+        for med in self.medicamentos:
+            if med.em_alerta():
+                alertas.append(med)
+        return alertas
+
 
 @dataclass
 class CodigoDuplicado(Exception):
