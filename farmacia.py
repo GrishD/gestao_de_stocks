@@ -49,8 +49,4 @@ class Farmacia(GestaoMedicamento):
         return alertas
 
 
-# TODO: Obter info cliente (produto)
-# TODO: procurar cliente por nome
-# TODO: Obter info fornecedor (produto)
-# TODO: procurar fornecedor por nome
 # TODO: procurar medicamentos stock

@@ -15,6 +15,9 @@ _console = Console()
 def _erro(msg: str) -> None:
     _console.print(Text(msg, style="bold red"))
 
+def _sucesso(msg: str) -> None:
+    _console.print(Text(msg, style="bold green"))
+
 
 def _mostrar_menu() -> None:
     linhas = [
@@ -184,7 +187,7 @@ def main() -> None:
             try:
                 farmacia_dramce.receciona_stock(
                     codigo_fornecedor=codigo_fornecedor, codigo=codigo_med, quantidade=quantidade_recebida)
-                print("Medicamento rececionado com sucesso")
+                _sucesso("Medicamento rececionado com sucesso")
             except MedicamentoInexistente as e:
                 _erro(f"Medicamento inexistente: {e.codigo}")
 
@@ -194,7 +197,7 @@ def main() -> None:
             codigo_cliente = _ler_int(" Introduza o código do cliente: ")
             try:
                 farmacia_dramce.vende_stock(codigo=codigo_med, quantidade=quantidade, codigo_cliente=codigo_cliente)
-                print("Venda registada com sucesso")
+                _sucesso("Venda registada com sucesso")
             except MedicamentoInexistente as e:
                 _erro(f"Medicamento inexistente: {e.codigo}")
 
@@ -204,7 +207,7 @@ def main() -> None:
             motivo = input(" Introduza o motivo: ").strip()
             try:
                 farmacia_dramce.ajusta_stock(codigo=codigo_med, quantidade=quantidade, motivo=motivo)
-                print(f"Ajuste de stock do medicamento {codigo_med} para {quantidade}")
+                _sucesso(f"Ajuste de stock do medicamento {codigo_med} para {quantidade}")
             except MedicamentoInexistente as e:
                 _erro(f"Medicamento inexistente: {e.codigo}")
 
@@ -214,7 +217,7 @@ def main() -> None:
             codigo_fornecedor = _ler_int(" Introduza o código do fornecedor: ")
             try:
                 farmacia_dramce.devolve_stock_fornecedor(codigo=codigo_med, quantidade=quantidade, codigo_fornecedor=codigo_fornecedor)
-                print("Medicamento devolvido ao fornecedor")
+                _sucesso("Medicamento devolvido ao fornecedor")
             except MedicamentoInexistente as e:
                 _erro(f"Medicamento inexistente: {e.codigo}")
 
@@ -224,23 +227,33 @@ def main() -> None:
             codigo_cliente = _ler_int(" Introduza o código do cliente: ")
             try:
                 farmacia_dramce.devolve_venda_cliente(codigo=codigo_med, quantidade=quantidade, codigo_cliente=codigo_cliente)
-                print("Venda devolvida com sucesso")
+                _sucesso("Venda devolvida com sucesso")
             except MedicamentoInexistente as e:
                 _erro(f"Medicamento inexistente: {e.codigo}")
 
         elif escolha == '8':
             alertas = farmacia_dramce.obtem_alertas()
             if not alertas:
-                print("Sem alertas.")
+                _console.print("Sem alertas.")
             else:
-                print("Medicamentos em alerta:")
+                tabela = Table(title="Medicamentos em Alerta", header_style="bold yellow")
+                tabela.add_column("Código", justify="right")
+                tabela.add_column("Nome")
+                tabela.add_column("Stock", justify="right")
+                tabela.add_column("Mínimo", justify="right")
                 for med in alertas:
-                    print(f"- {med.codigo} | {med.nome} | stock {med.stock_atual} | minimo {med.stock_minimo}")
+                    tabela.add_row(
+                        str(med.codigo),
+                        med.nome,
+                        str(med.stock_atual),
+                        str(med.stock_minimo),
+                    )
+                _console.print(tabela)
 
         elif escolha == 'X':
             _guardar_movimentos(farmacia_dramce, "movimentos.csv")
-            print("Movimentos exportados para movimentos.csv")
-            print("A sair...")
+            _sucesso("Movimentos exportados para movimentos.csv")
+            _sucesso("A sair...")
             break
         else:
             _erro(f"Opção inválida: {escolha}")
