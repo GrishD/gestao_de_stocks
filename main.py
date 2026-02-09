@@ -5,19 +5,30 @@ from datetime import datetime
 from farmacia import Farmacia
 from gestao_medicamentos import CodigoDuplicado, MedicamentoInexistente
 from model.movimento import Compra, Venda, Ajuste, DevFornecedor, DevCliente
+from rich.console import Console
+from rich.panel import Panel
+from rich.text import Text
+
+_console = Console()
+
+def _erro(msg: str) -> None:
+    _console.print(Text(msg, style="bold red"))
 
 
 def _mostrar_menu() -> None:
-    print("\n=== Menu Farmácia ===")
-    print("1. Criar medicamento")
-    print("2. Listar medicamentos")
-    print("3. Rececionar medicamento do fornecedor")
-    print("4. Vender medicamento")
-    print("5. Ajustar medicamento")
-    print("6. Devolver medicamento ao fornecedor")
-    print("7. Devolver venda do cliente")
-    print("8. Listar alertas dos medicamentos")
-    print("X. Sair")
+    linhas = [
+        "1. Criar medicamento",
+        "2. Listar medicamentos",
+        "3. Rececionar medicamento do fornecedor",
+        "4. Vender medicamento",
+        "5. Ajustar medicamento",
+        "6. Devolver medicamento ao fornecedor",
+        "7. Devolver venda do cliente",
+        "8. Listar alertas dos medicamentos",
+        "X. Sair",
+    ]
+    texto = Text("\n".join(linhas), style="bold cyan")
+    _console.print(Panel(texto, title="Menu Farmácia", border_style="bright_blue"))
 
 
 def _ler_int(msg: str) -> int:
@@ -25,7 +36,7 @@ def _ler_int(msg: str) -> int:
         try:
             return int(input(msg).strip())
         except ValueError:
-            print("Entrada invalida. Tente novamente.")
+            _erro("Entrada invalida. Tente novamente.")
 
 
 def _ler_char(msg: str) -> str:
@@ -33,7 +44,7 @@ def _ler_char(msg: str) -> str:
         try:
             return str(input(msg).strip())
         except ValueError:
-            print("Entrada invalida. Tente novamente.")
+            _erro("Entrada invalida. Tente novamente.")
 
 
 def _carregar_movimentos(farmacia: Farmacia, caminho: str) -> None:
@@ -73,9 +84,9 @@ def _carregar_movimentos(farmacia: Farmacia, caminho: str) -> None:
                 elif tipo == "DevCliente":
                     med.dar_entrada(DevCliente(data=data, valor=valor, codigo_cliente=int(row["codigo_cliente"])))
                 else:
-                    print(f"Tipo desconhecido na linha {linha}: {tipo}")
+                    _erro(f"Tipo desconhecido na linha {linha}: {tipo}")
             except (KeyError, ValueError) as e:
-                print(f"Erro em movimentos.csv linha {linha}: {e}")
+                _erro(f"Erro em movimentos.csv linha {linha}: {e}")
 
 
 def _guardar_movimentos(farmacia: Farmacia, caminho: str) -> None:
@@ -137,7 +148,7 @@ def main() -> None:
                 farmacia_dramce.cria_medicamento(codigo=codigo, nome=nome, dose_mg=dose, tamanho=tamanho,
                                                  stock_inicial=stock_inicial, stock_minimo=stock_minimo)
             except CodigoDuplicado as e:
-                print(f"Código duplicado: {e.codigo}")
+                _erro(f"Código duplicado: {e.codigo}")
 
         elif escolha == '2':
             if not farmacia_dramce.medicamentos:
@@ -154,7 +165,7 @@ def main() -> None:
                     codigo_fornecedor=codigo_fornecedor, codigo=codigo_med, quantidade=quantidade_recebida)
                 print("Medicamento rececionado com sucesso")
             except MedicamentoInexistente as e:
-                print(f"Medicamento inexistente: {e.codigo}")
+                _erro(f"Medicamento inexistente: {e.codigo}")
 
         elif escolha == '4':
             codigo_med = _ler_int(" Introduza o código do medicamento ")
@@ -164,7 +175,7 @@ def main() -> None:
                 farmacia_dramce.vende_stock(codigo=codigo_med, quantidade=quantidade, codigo_cliente=codigo_cliente)
                 print("Venda registada com sucesso")
             except MedicamentoInexistente as e:
-                print(f"Medicamento inexistente: {e.codigo}")
+                _erro(f"Medicamento inexistente: {e.codigo}")
 
         elif escolha == '5':
             codigo_med = _ler_int(" Introduza o código do medicamento ")
@@ -174,7 +185,7 @@ def main() -> None:
                 farmacia_dramce.ajusta_stock(codigo=codigo_med, quantidade=quantidade, motivo=motivo)
                 print(f"Ajuste de stock do medicamento {codigo_med} para {quantidade}")
             except MedicamentoInexistente as e:
-                print(f"Medicamento inexistente: {e.codigo}")
+                _erro(f"Medicamento inexistente: {e.codigo}")
 
         elif escolha == '6':
             codigo_med = _ler_int(" Introduza o código do medicamento ")
@@ -184,7 +195,7 @@ def main() -> None:
                 farmacia_dramce.devolve_stock_fornecedor(codigo=codigo_med, quantidade=quantidade, codigo_fornecedor=codigo_fornecedor)
                 print("Medicamento devolvido ao fornecedor")
             except MedicamentoInexistente as e:
-                print(f"Medicamento inexistente: {e.codigo}")
+                _erro(f"Medicamento inexistente: {e.codigo}")
 
         elif escolha == '7':
             codigo_med = _ler_int(" Introduza o código do medicamento ")
@@ -194,7 +205,7 @@ def main() -> None:
                 farmacia_dramce.devolve_venda_cliente(codigo=codigo_med, quantidade=quantidade, codigo_cliente=codigo_cliente)
                 print("Venda devolvida com sucesso")
             except MedicamentoInexistente as e:
-                print(f"Medicamento inexistente: {e.codigo}")
+                _erro(f"Medicamento inexistente: {e.codigo}")
 
         elif escolha == '8':
             alertas = farmacia_dramce.obtem_alertas()
@@ -211,7 +222,7 @@ def main() -> None:
             print("A sair...")
             break
         else:
-            print(f"Opção inválida: {escolha}")
+            _erro(f"Opção inválida: {escolha}")
 
 
 if __name__ == "__main__":
