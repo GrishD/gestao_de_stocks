@@ -7,6 +7,7 @@ from gestao_medicamentos import CodigoDuplicado, MedicamentoInexistente
 from model.movimento import Compra, Venda, Ajuste, DevFornecedor, DevCliente
 from rich.console import Console
 from rich.panel import Panel
+from rich.table import Table
 from rich.text import Text
 
 _console = Console()
@@ -29,6 +30,29 @@ def _mostrar_menu() -> None:
     ]
     texto = Text("\n".join(linhas), style="bold cyan")
     _console.print(Panel(texto, title="Menu Farmácia", border_style="bright_blue"))
+
+
+def _mostrar_medicamentos(farmacia: Farmacia) -> None:
+    if not farmacia.medicamentos:
+        _console.print("Sem medicamentos")
+        return
+    tabela = Table(title="Medicamentos", header_style="bold cyan")
+    tabela.add_column("Código", justify="right")
+    tabela.add_column("Nome")
+    tabela.add_column("Dose (mg)", justify="right")
+    tabela.add_column("Tamanho", justify="right")
+    tabela.add_column("Stock", justify="right")
+    tabela.add_column("Mínimo", justify="right")
+    for med in farmacia.medicamentos:
+        tabela.add_row(
+            str(med.codigo),
+            med.nome,
+            str(med.dose_mg),
+            str(med.tamanho),
+            str(med.stock_atual),
+            str(med.stock_minimo),
+        )
+    _console.print(tabela)
 
 
 def _ler_int(msg: str) -> int:
@@ -151,10 +175,7 @@ def main() -> None:
                 _erro(f"Código duplicado: {e.codigo}")
 
         elif escolha == '2':
-            if not farmacia_dramce.medicamentos:
-                print("Sem medicamentos")
-            for med in farmacia_dramce.medicamentos:
-                print(med.codigo, med.nome, med.dose_mg, med.stock_atual)
+            _mostrar_medicamentos(farmacia_dramce)
 
         elif escolha == '3':
             codigo_fornecedor = _ler_int(" Introduza o código do fornecedor: ")
