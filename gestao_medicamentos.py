@@ -44,8 +44,7 @@ class GestaoMedicamento:
                 return medicamento
         return None
 
-        # retorna apenas medicamentos em alerta (filtro)
-
+    # retorna apenas medicamentos em alerta (filtro)
     def obtem_alertas(self):
         alertas = []
         for med in self.medicamentos:

@@ -1,5 +1,4 @@
 from datetime import datetime
-
 from farmacia import Farmacia
 from gestao_medicamentos import CodigoDuplicado
 from gestao_medicamentos import MedicamentoInexistente

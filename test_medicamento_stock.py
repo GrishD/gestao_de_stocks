@@ -159,7 +159,7 @@ def test_compra_lsp():
     assert medicamento.movimentos[0].descricao() == "Compra Fornecedor"
 
 
-# este teste prova que usar uma outra classe é possível e passa na mesa (OCP)
+# este teste prova que usar outra classe é possível e passa na mesa (OCP)
 def test_roubo_ocp():
     class Roubo(Saida):
         def descricao(self):

@@ -1,5 +1,4 @@
 from datetime import datetime
-
 from farmacia import Farmacia
 
 

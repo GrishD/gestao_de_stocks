@@ -4,7 +4,7 @@ from dataclasses import dataclass
 from datetime import datetime
 
 @dataclass
-# entradas/saidas delta de unidades, no ajuste: valor absoluto
+# entradas/saídas delta de unidades, no ajuste: valor absoluto
 # ABC identificada na AF5.1 para descrição
 class Movimento(abc.ABC):
     data: datetime
