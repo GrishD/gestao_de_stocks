@@ -1,3 +1,4 @@
+from dataclasses import dataclass
 from datetime import datetime
 from typing import Callable
 
@@ -23,7 +24,7 @@ class GestaoMedicamento:
             stock_minimo: int
     ):
         if self.obtem_medicamento(codigo) is not None:
-            raise CodigoDuplicado(f"código {codigo} já existe")
+            raise CodigoDuplicado(codigo)
         medicamento = MedicamentoStock(
             codigo=codigo,
             nome=nome,
@@ -44,8 +45,12 @@ class GestaoMedicamento:
         return None
 
 
+@dataclass
 class CodigoDuplicado(Exception):
     """Código de medicamento já existente na farmácia."""
+    codigo: int
 
+@dataclass
 class MedicamentoInexistente(Exception):
     """Código de medicamento não existe na farmácia."""
+    codigo: int

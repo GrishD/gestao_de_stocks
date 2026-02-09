@@ -13,31 +13,31 @@ class Farmacia(GestaoMedicamento):
     def vende_stock(self, codigo: int, quantidade: int, codigo_cliente: int):
         med = self.obtem_medicamento(codigo)
         if med is None:
-            raise MedicamentoInexistente(f"código {codigo} não existe")
+            raise MedicamentoInexistente(codigo)
         med.dar_saida(Venda(data=self.obtem_tempo_atual(), valor=quantidade, codigo_cliente=codigo_cliente))
 
     def receciona_stock(self, codigo: int, quantidade: int, codigo_fornecedor: int):
         med = self.obtem_medicamento(codigo)
         if med is None:
-            raise MedicamentoInexistente(f"código {codigo} não existe")
+            raise MedicamentoInexistente(codigo)
         med.dar_entrada(Compra(data=self.obtem_tempo_atual(), valor=quantidade, codigo_fornecedor= codigo_fornecedor))
 
     def ajusta_stock(self, codigo: int, quantidade: int, motivo: str):
         med = self.obtem_medicamento(codigo)
         if med is None:
-            raise MedicamentoInexistente(f"código {codigo} não existe")
+            raise MedicamentoInexistente(codigo)
         med.ajustar(Ajuste(data=self.obtem_tempo_atual(), valor=quantidade, motivo=motivo))
 
     def devolve_stock_fornecedor(self, codigo: int, quantidade: int, codigo_fornecedor: int):
         med = self.obtem_medicamento(codigo)
         if med is None:
-            raise MedicamentoInexistente(f"código {codigo} não existe")
+            raise MedicamentoInexistente(codigo)
         med.dar_saida(DevFornecedor(data=self.obtem_tempo_atual(), valor=quantidade, codigo_fornecedor= codigo_fornecedor))
 
     def devolve_venda_cliente(self, codigo: int, quantidade: int, codigo_cliente: int):
         med = self.obtem_medicamento(codigo)
         if med is None:
-            raise MedicamentoInexistente(f"código {codigo} não existe")
+            raise MedicamentoInexistente(codigo)
         med.dar_entrada(DevCliente(data=self.obtem_tempo_atual(), valor=quantidade, codigo_cliente=codigo_cliente))
 
     # retorna apenas medicamentos em alerta (filtro)

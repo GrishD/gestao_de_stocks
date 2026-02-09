@@ -3,7 +3,7 @@ import os
 from datetime import datetime
 
 from farmacia import Farmacia
-from gestao_medicamentos import CodigoDuplicado
+from gestao_medicamentos import CodigoDuplicado, MedicamentoInexistente
 from model.movimento import Compra, Venda, Ajuste, DevFornecedor, DevCliente
 
 
@@ -137,9 +137,11 @@ def main() -> None:
                 farmacia_dramce.cria_medicamento(codigo=codigo, nome=nome, dose_mg=dose, tamanho=tamanho,
                                                  stock_inicial=stock_inicial, stock_minimo=stock_minimo)
             except CodigoDuplicado as e:
-                print(e)
+                print(f"Código duplicado: {e.codigo}")
 
         elif escolha == '2':
+            if not farmacia_dramce.medicamentos:
+                print("Sem medicamentos")
             for med in farmacia_dramce.medicamentos:
                 print(med.codigo, med.nome, med.dose_mg, med.stock_atual)
 
@@ -147,44 +149,52 @@ def main() -> None:
             codigo_fornecedor = _ler_int(" Introduza o código do fornecedor: ")
             codigo_med = _ler_int(" Introduza o código do medicamento: ")
             quantidade_recebida = _ler_int(" Introduza o quantidade a rececionar ")
-            farmacia_dramce.receciona_stock(
-                codigo_fornecedor=codigo_fornecedor, codigo=codigo_med, quantidade=quantidade_recebida
-            )
-            print("Medicamento rececionado com sucesso")
+            try:
+                farmacia_dramce.receciona_stock(
+                    codigo_fornecedor=codigo_fornecedor, codigo=codigo_med, quantidade=quantidade_recebida)
+                print("Medicamento rececionado com sucesso")
+            except MedicamentoInexistente as e:
+                print(f"Medicamento inexistente: {e.codigo}")
 
         elif escolha == '4':
             codigo_med = _ler_int(" Introduza o código do medicamento ")
             quantidade = _ler_int(" Introduza a quantidade: ")
             codigo_cliente = _ler_int(" Introduza o código do cliente: ")
-            farmacia_dramce.vende_stock(codigo=codigo_med, quantidade=quantidade, codigo_cliente=codigo_cliente)
-
-            print("Venda registada com sucesso")
+            try:
+                farmacia_dramce.vende_stock(codigo=codigo_med, quantidade=quantidade, codigo_cliente=codigo_cliente)
+                print("Venda registada com sucesso")
+            except MedicamentoInexistente as e:
+                print(f"Medicamento inexistente: {e.codigo}")
 
         elif escolha == '5':
             codigo_med = _ler_int(" Introduza o código do medicamento ")
             quantidade = _ler_int(" Introduza a quantidade de ajuste: ")
             motivo = input(" Introduza o motivo: ").strip()
-            farmacia_dramce.ajusta_stock(codigo=codigo_med, quantidade=quantidade, motivo=motivo)
-
-            print(f"Ajuste de stock do medicamento {codigo_med} para {quantidade}")
+            try:
+                farmacia_dramce.ajusta_stock(codigo=codigo_med, quantidade=quantidade, motivo=motivo)
+                print(f"Ajuste de stock do medicamento {codigo_med} para {quantidade}")
+            except MedicamentoInexistente as e:
+                print(f"Medicamento inexistente: {e.codigo}")
 
         elif escolha == '6':
             codigo_med = _ler_int(" Introduza o código do medicamento ")
             quantidade = _ler_int(" Introduza a quantidade a devolver: ")
             codigo_fornecedor = _ler_int(" Introduza o código do fornecedor: ")
-            farmacia_dramce.devolve_stock_fornecedor(
-                codigo=codigo_med, quantidade=quantidade, codigo_fornecedor=codigo_fornecedor
-            )
-            print("Medicamento devolvido ao fornecedor")
+            try:
+                farmacia_dramce.devolve_stock_fornecedor(codigo=codigo_med, quantidade=quantidade, codigo_fornecedor=codigo_fornecedor)
+                print("Medicamento devolvido ao fornecedor")
+            except MedicamentoInexistente as e:
+                print(f"Medicamento inexistente: {e.codigo}")
 
         elif escolha == '7':
             codigo_med = _ler_int(" Introduza o código do medicamento ")
             quantidade = _ler_int(" Introduza a quantidade a devolver do cliente: ")
             codigo_cliente = _ler_int(" Introduza o código do cliente: ")
-            farmacia_dramce.devolve_venda_cliente(
-                codigo=codigo_med, quantidade=quantidade, codigo_cliente=codigo_cliente
-            )
-            print("Venda devolvida com sucesso")
+            try:
+                farmacia_dramce.devolve_venda_cliente(codigo=codigo_med, quantidade=quantidade, codigo_cliente=codigo_cliente)
+                print("Venda devolvida com sucesso")
+            except MedicamentoInexistente as e:
+                print(f"Medicamento inexistente: {e.codigo}")
 
         elif escolha == '8':
             alertas = farmacia_dramce.obtem_alertas()
