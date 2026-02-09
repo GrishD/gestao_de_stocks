@@ -4,6 +4,7 @@ from datetime import datetime
 
 from farmacia import Farmacia
 from gestao_medicamentos import CodigoDuplicado, MedicamentoInexistente
+from model.medicamento import MedicamentoStock
 from model.movimento import Compra, Venda, Ajuste, DevFornecedor, DevCliente
 from rich.console import Console
 from rich.panel import Panel
@@ -29,6 +30,7 @@ def _mostrar_menu() -> None:
         "6. Devolver medicamento ao fornecedor",
         "7. Devolver venda do cliente",
         "8. Listar alertas dos medicamentos",
+        "9. Listar movimentos de um medicamento",
         "X. Sair",
     ]
     texto = Text("\n".join(linhas), style="bold cyan")
@@ -54,6 +56,28 @@ def _mostrar_medicamentos(farmacia: Farmacia) -> None:
             str(med.tamanho),
             str(med.stock_atual),
             str(med.stock_minimo),
+        )
+    _console.print(tabela)
+
+def _mostrar_movimentos(med:MedicamentoStock) -> None:
+    if not med.movimentos:
+        _console.print("Sem movimentos.")
+        return
+    tabela = Table(title=f"Movimentos | {med.codigo} - {med.nome}", header_style="bold magenta", show_lines=False)
+    tabela.add_column("Data", no_wrap=True)
+    tabela.add_column("Tipo", no_wrap=True)
+    tabela.add_column("Valor", justify="right", no_wrap=True)
+    tabela.add_column("Descrição", overflow="ellipsis", max_width=30)
+    tabela.add_column("Cliente", justify="right", no_wrap=True)
+    tabela.add_column("Fornecedor", justify="right", no_wrap=True)
+    for mov in sorted(med.movimentos, key=lambda m: m.data):
+        tabela.add_row(
+            mov.data.strftime("%Y-%m-%d"),
+            mov.__class__.__name__,
+            str(mov.valor),
+            mov.descricao(),
+            str(getattr(mov, "codigo_cliente", "")),
+            str(getattr(mov, "codigo_fornecedor", "")),
         )
     _console.print(tabela)
 
@@ -179,6 +203,14 @@ def main() -> None:
 
         elif escolha == '2':
             _mostrar_medicamentos(farmacia_dramce)
+
+        elif escolha == '9':
+            codigo = _ler_int(" Introduza o código do medicamento: ")
+            med = farmacia_dramce.obtem_medicamento(codigo)
+            if med is None:
+                _erro(f"Medicamento inexistente: {codigo}")
+            else:
+                _mostrar_movimentos(med)
 
         elif escolha == '3':
             codigo_fornecedor = _ler_int(" Introduza o código do fornecedor: ")
