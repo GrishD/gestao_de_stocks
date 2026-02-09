@@ -2,16 +2,17 @@ import csv
 import os
 from datetime import datetime
 
-from farmacia import Farmacia
-from gestao_medicamentos import CodigoDuplicado, MedicamentoInexistente
-from model.medicamento import MedicamentoStock
-from model.movimento import Compra, Venda, Ajuste, DevFornecedor, DevCliente
 from rich.console import Console
 from rich.panel import Panel
 from rich.table import Table
 from rich.text import Text
 
-_console = Console()
+from farmacia import Farmacia
+from gestao_medicamentos import CodigoDuplicado, MedicamentoInexistente
+from model.medicamento import MedicamentoStock
+from model.movimento import Compra, Venda, Ajuste, DevFornecedor, DevCliente
+
+_console = Console(width=120)
 
 
 def _erro(msg: str) -> None:
@@ -82,7 +83,7 @@ def _mostrar_movimentos(med: MedicamentoStock) -> None:
     tabela.add_column("Data", no_wrap=True)
     tabela.add_column("Tipo", no_wrap=True)
     tabela.add_column("Valor", justify="right", no_wrap=True)
-    tabela.add_column("Descrição", overflow="ellipsis", max_width=30)
+    tabela.add_column("Descrição", min_width=30, overflow="fold")
     tabela.add_column("Cliente", justify="right", no_wrap=True)
     tabela.add_column("Fornecedor", justify="right", no_wrap=True)
     tabela.add_column("Mov./mês", justify="right", no_wrap=True)
@@ -95,8 +96,8 @@ def _mostrar_movimentos(med: MedicamentoStock) -> None:
             mov.__class__.__name__,
             str(mov.valor),
             mov.descricao(),
-            str(getattr(mov, "código_cliente", "")),
-            str(getattr(mov, "código_fornecedor", "")),
+            str(getattr(mov, "codigo_cliente", "")),
+            str(getattr(mov, "codigo_fornecedor", "")),
             str(por_mes[mes]),
             str(total_movs),
         )
